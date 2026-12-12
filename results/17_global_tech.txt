@@ -1,0 +1,107 @@
+World tech plus emerging markets tech, all figures in EUR, total return
+Data through 2026-12-11. Taiwan share inside the EM tech stand in: 64%
+
+1. Monthly correlation with World IT, May 2003 onward
+WIT      1.00
+TW       0.68
+KR       0.59
+EM       0.58
+TSMC     0.60
+SEMIS    0.84
+QQQ      0.95
+
+2. Real World IT fund period, 2010-10-01 to 2026-12-11, rebalanced each January
+                                                   start   CAGR    vol   maxDD worst_12m underwater_mo end_value_10k 2020 covid 2022 rates shock 2025 tariff drop
+portfolio                                                                                                                                                        
+World IT 100%                                 2010-10-01  19.2%  20.4%  -31.8%    -28.3%            19       171,797     -31.8%           -25.2%           -25.4%
+85 World IT / 15 TW+KR                        2010-10-01  18.3%  19.3%  -31.3%    -27.7%            23       152,420     -31.3%           -25.5%           -25.2%
+85 World IT / 15 EM                           2010-10-01  17.2%  19.0%  -31.6%    -26.5%            22       131,031     -31.6%           -24.2%           -24.3%
+85 World IT / 15 TSMC                         2010-10-01  20.7%  20.0%  -30.5%    -29.1%            22       211,502     -30.2%           -27.1%           -26.5%
+85 World IT / 15 SEMIS                        2010-10-01  20.2%  20.4%  -31.7%    -28.7%            19       196,784     -31.7%           -26.7%           -27.1%
+ref: IXN global tech (US listed, holds Asia)  2010-10-01  19.7%  23.5%  -32.1%    -25.8%            19       183,748     -30.2%           -24.5%           -29.1%
+ref: QQQ                                      2010-10-01  19.9%  21.8%  -30.9%    -28.6%            21       189,305     -27.2%           -23.3%           -26.5%
+ref: SPY                                      2010-10-01  15.5%  18.4%  -33.1%    -13.4%            11       102,920     -33.1%           -11.3%           -22.7%
+ref: MSCI World (IWDA)                        2010-10-01  12.4%  15.1%  -33.6%    -13.5%            20        66,186     -33.6%           -12.7%           -17.8%
+
+3. Long test from 2002-07-01 (World IT before Oct 2010 is IXN, so the gap is slightly understated)
+                                          start   CAGR    vol   maxDD worst_12m underwater_mo end_value_10k 2008 crisis 2020 covid 2022 rates shock 2025 tariff drop
+portfolio                                                                                                                                                           
+World IT 100%                        2002-07-01  12.7%  23.3%  -49.3%    -40.3%            38       185,696      -49.0%     -31.8%           -25.2%           -25.4%
+85 World IT / 15 TW+KR               2002-07-01  12.4%  22.6%  -51.1%    -41.3%            38       173,867      -50.1%     -31.3%           -25.5%           -25.2%
+85 World IT / 15 EM (from May 2003)  2003-05-01  13.5%  21.5%  -50.5%    -41.3%            38       197,411      -49.8%     -31.6%           -24.2%           -24.3%
+85 World IT / 15 TSMC                2002-07-01  13.7%  23.5%  -47.6%    -36.2%            41       232,433      -44.3%     -30.2%           -27.1%           -26.5%
+85 World IT / 15 SEMIS               2002-07-01  13.1%  23.5%  -51.5%    -41.7%            42       204,329      -50.1%     -31.7%           -26.7%           -27.1%
+ref: QQQ                             2002-07-01  14.6%  24.2%  -46.8%    -39.1%            30       281,266      -45.9%     -27.2%           -23.3%           -26.5%
+ref: SPY                             2002-07-01  10.0%  20.7%  -51.2%    -34.0%            56       103,837      -49.9%     -33.1%           -11.3%           -22.7%
+
+   World IT 100% from May 2003, for a like for like look at the EM row: 14.0% a year
+
+4. Two regimes: yearly return, World IT alone versus 85/15
+                   World IT 85/15 TW+KR 85/15 TSMC 85/15 SEMIS 85/15 EM* World IT*
+period                                                                            
+2002-07 to 2010-12     2.6%        3.3%       3.0%        2.3%      7.4%      5.2%
+2011-01 to 2026-12    18.5%       17.5%      19.9%       19.4%     16.5%     18.5%
+   * EM columns start May 2003 (EEM launch)
+
+5. Rolling 5 year windows (monthly), 85/15 minus World IT alone, yearly return gap
+       windows share_ahead median_gap worst_gap best_gap   worst_end    best_end
+fill                                                                            
+TW+KR      234         30%      -1.0%     -2.2%    +1.7%  2019-07-31  2008-04-30
+EM         224         21%      -1.8%     -3.3%    +3.3%  2024-01-31  2008-05-31
+TSMC       234         98%      +1.2%     -0.3%    +2.6%  2008-08-31  2021-01-31
+SEMIS      234         70%      +0.6%     -1.5%    +2.9%  2008-11-30  2026-06-30
+
+6. Calendar years: 85/15 TW+KR minus World IT alone (percentage points)
+     World IT 85/15 TW+KR gap TW+KR gap TSMC
+date                                        
+2002   -15.8%      -16.4%     -0.5%    -4.4%
+2003   +22.8%      +21.6%     -1.1%    +1.1%
+2004    -4.6%       -3.4%     +1.2%    -1.0%
+2005   +18.5%      +21.7%     +3.2%    +3.7%
+2006    -1.5%       -0.6%     +0.8%    +0.9%
+2007    +1.7%       +2.2%     +0.4%    -2.4%
+2008   -40.3%      -41.3%     -1.0%    +4.1%
+2009   +48.8%      +51.8%     +3.0%    -0.3%
+2010   +20.1%      +22.3%     +2.2%    +0.3%
+2011    -1.3%       -3.6%     -2.3%    +1.5%
+2012    +8.8%      +10.1%     +1.3%    +3.6%
+2013   +24.2%      +20.8%     -3.4%    -3.7%
+2014   +33.3%      +30.3%     -3.0%    +2.2%
+2015   +16.5%      +13.9%     -2.7%    -0.2%
+2016   +14.5%      +15.0%     +0.5%    +2.9%
+2017   +20.7%      +20.3%     -0.4%    +0.6%
+2018    +0.6%       -1.0%     -1.6%    -0.1%
+2019   +51.2%      +47.5%     -3.7%    +2.5%
+2020   +30.7%      +29.4%     -1.2%    +6.5%
+2021   +41.7%      +39.4%     -2.3%    -2.8%
+2022   -28.3%      -27.7%     +0.7%    -0.8%
+2023   +49.2%      +44.9%     -4.3%    -1.8%
+2024   +41.0%      +36.3%     -4.7%    +9.3%
+2025    +9.2%      +13.0%     +3.8%    +4.2%
+2026   +12.0%      +17.4%     +5.4%    +1.3%
+   2002 starts 1 Jul; 2026 ends 2026-12-11
+   years ahead (TW+KR): 11 of 25
+
+7. Sensitivity, long test from 2002-07-01, TW+KR fill
+                            CAGR    vol   maxDD worst_12m underwater_mo end_value_10k
+portfolio                                                                            
+100 / 0 yearly             12.7%  23.3%  -49.3%    -40.3%            38       185,696
+90 / 10 yearly             12.5%  22.8%  -50.5%    -41.0%            38       177,934
+85 / 15 yearly             12.4%  22.6%  -51.1%    -41.3%            38       173,867
+80 / 20 yearly             12.3%  22.5%  -51.7%    -41.7%            38       169,694
+70 / 30 yearly             12.0%  22.4%  -52.9%    -42.3%            38       161,075
+85 / 15 monthly rebalance  12.4%  22.6%  -51.0%    -41.2%            38       174,679
+85 / 15 never rebalanced   12.3%  22.8%  -51.8%    -41.9%            38       171,093
+   never rebalanced: the fill drifted from 15% to 8% by 2026-12-11
+
+8. Cross check with UCITS funds a Dutch investor can buy (EUR listings on Xetra)
+   TW_U: DBX5.XETRA from 2007-07-12
+   KR_U: DBX8.XETRA from 2007-07-30
+   EM_U: XMEM.XETRA from 2007-07-11
+                                                     start   CAGR    vol   maxDD end_value_10k
+portfolio                                                                                     
+World IT 100%                                   2010-10-01  19.2%  20.4%  -31.8%       171,797
+85 / 15 TW+KR (US listed stand ins)             2010-10-01  18.3%  19.3%  -31.3%       152,420
+85 / 15 TW+KR (Xtrackers UCITS Taiwan + Korea)  2010-10-01  18.4%  19.8%  -31.3%       154,782
+85 / 15 EM (US listed EEM)                      2010-10-01  17.2%  19.0%  -31.6%       131,031
+85 / 15 EM (Xtrackers UCITS EM)                 2010-10-01  17.2%  19.5%  -31.7%       131,229

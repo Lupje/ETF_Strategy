@@ -26,6 +26,15 @@ Idea: a mix with the market's return and smaller swings compounds faster (compou
 
 Not investment advice. See the limits sections of the reports.
 
+## Part three: world tech plus emerging markets tech (EUR, 2002 to 2026)
+
+Question: UCITS "world tech" funds follow MSCI World IT, which leaves out Taiwan and Korea (about 14% of the full MSCI ACWI IT index on 30 Oct 2026). Does holding 85% World IT plus 15% Asian or emerging markets tech pay? The one UCITS fund that tracked MSCI EM IT (Xtrackers, LU0592217102) appears to be liquidated, so the 15% is filled with what can be bought: Taiwan plus Korea country funds (64/36), broad emerging markets, or global semiconductors, plus TSMC alone as a hindsight edge. Rebalanced each January, in EUR.
+
+1. **Real World IT fund, Oct 2010 to Dec 2026:** World IT alone 19.2% a year, 85/15 Taiwan plus Korea 18.3% (18.4% with the Xtrackers UCITS country funds), 85/15 broad EM 17.2%, 85/15 semiconductors 20.2%, 85/15 TSMC 20.7%. Worst falls all between −30% and −32%.
+2. **Long test from Jul 2002:** World IT 12.7%, 85/15 Taiwan plus Korea 12.4%, worst fall −51% against −49%. The fill helped from 2002 to 2010 (3.3% against 2.6%; broad EM 7.4% against 5.2%) and lost after 2011.
+3. **No crash cushion:** 2008, covid and 2022 losses were within about one point of World IT alone.
+4. **The fill is insurance for an Asia led decade, not extra return:** Taiwan plus Korea was ahead in 30% of rolling 5 year windows, median gap −1.0 point a year.
+
 ## Setup
 
 ```bash
@@ -64,6 +73,7 @@ In the Claude cloud environment the key is stored as a network secret for `eodhd
 | `research/14_stacking.py` | Return stacking on SPY and QQQ, levered risk parity, leveraged ETF versions |
 | `research/15_efficiency_shortlist.py` | Shortlist stress tests: timing luck, financing costs, rolling windows, calendar years, 1980 to 1992, EUR, savings plans, current weights |
 | `research/16_build_efficiency_report.py` | Builds `report/efficiency.html` from `report/efficiency_template.html` |
+| `research/17_global_tech.py` | World IT plus emerging markets tech in EUR: real fund period, long test, regimes, rolling windows, calendar years, weights, UCITS cross check |
 
 Rerun everything: run the scripts in `research/` in order (`12_build_report.py` and `16_build_efficiency_report.py` build the reports). Outputs land in `results/`.
 
