@@ -41,3 +41,10 @@ class Lab:
             s0 = max(s0, pd.Timestamp(start))
         rows = [self.stats(r, bench=bench, start=s0, end=end) for r in res.values()]
         return pd.DataFrame(rows).set_index("name"), res
+
+
+def add_series(lab: "Lab", name: str, s: pd.Series) -> None:
+    """Attach a derived price series (e.g. synthetic leverage) to a Lab."""
+    from . import backtest as _bt
+    lab.P[name] = s.reindex(lab.P.index)
+    lab.M = lab.P.loc[lab.dates]

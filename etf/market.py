@@ -116,3 +116,16 @@ def load(tickers, extended: bool = False, start=None, end=None) -> pd.DataFrame:
     P[R.isna() & R.bfill().notna()] = np.nan  # keep NaN before inception
     P = P.where(R.notna().cummax())
     return P
+
+
+def synthetic_leveraged(P: pd.DataFrame, base: str, L: float, fee: float = 0.0095,
+                        spread: float = 0.008) -> pd.Series:
+    """Daily rebalanced L x fund on ``base``: L*r - (L-1)*(cash + spread) - fee.
+
+    Matches how 2x/3x ETFs work (daily reset, so volatility decay is included).
+    """
+    r = P[base].pct_change()
+    c = P["CASH"].pct_change().fillna(0)
+    rl = L * r - (L - 1) * (c + spread / 252) - fee / 252
+    out = (1 + rl.fillna(0)).cumprod()
+    return out.where(P[base].notna())

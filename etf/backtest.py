@@ -57,6 +57,13 @@ def run(prices: pd.DataFrame, weights: pd.DataFrame, name: str = "strategy",
     W = W[~W.index.duplicated(keep="last")]
     first = W.index[0] if start is None else max(W.index[0], pd.Timestamp(start))
     R = R.loc[first:]
+    # carry the position that was already in force at the start date: sparse
+    # (change only) signals would otherwise sit out until their next change
+    prior = W[W.index <= R.index[0]]
+    if len(prior):
+        carry = prior.iloc[[-1]].copy()
+        carry.index = [R.index[0]]
+        W = pd.concat([carry, W[W.index > R.index[0]]])
     if end is not None:
         R = R.loc[:pd.Timestamp(end)]
     Rv = np.nan_to_num(R.values, nan=0.0)
