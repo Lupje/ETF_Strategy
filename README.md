@@ -2,7 +2,7 @@
 
 Backtests of monthly ETF rotation strategies ("every month, the model says which ETF gets the money") against simply holding SPY or QQQ, on EODHD end of day data with dividends and splits.
 
-**Report:** open `report/index.html` in a browser. It is self-contained (data inlined).
+**Reports:** open `report/index.html` (part one, rotation) and `report/efficiency.html` (part two, risk efficiency and leverage) in a browser. Both are self-contained (data inlined).
 
 ## Headline findings (data through 11 December 2026)
 
@@ -13,7 +13,18 @@ Backtests of monthly ETF rotation strategies ("every month, the model says which
 5. **The "new money into the pick" plan:** sending monthly deposits into the strongest of 8 ETFs beat buying SPY monthly in only 29% of 17 start years. Sending them to QQQ while it is above its 10 month average, else IEF, beat buying SPY in all 17, but buying QQQ every month beat everything.
 6. **Calendar luck is large.** The same rule rebalanced on a different day of the month moves Accelerating Dual Momentum between 10.3% and 15.3% a year, and HAA's worst drawdown between −15% and −36%.
 
-Not investment advice. See the limits section of the report.
+## Part two: same return with less risk, then leverage? (1993 to 2026)
+
+Idea: a mix with the market's return and smaller swings compounds faster (compounded return ≈ average return − ½ × volatility²), and modest borrowing can lift it above the market at the same risk. Pre-registered families, in sample 1993 to 2009, out of sample 2010 to 2026, plus an unseen 1980 to 1992 check.
+
+1. **Volatility drag is large.** QQQ averaged 16.7% a year but compounded at 14.1%; a daily 3x QQQ averaged 42.7% and compounded at 11.3%.
+2. **Mixes beat stocks per unit of risk, but the best backtests did not survive.** 96% of 891 fixed stock, bond, gold and commodity mixes beat SPY's Sharpe ratio in 1993 to 2009, 27% in 2010 to 2026. The in sample winner was 70% bonds; levered 3x it made 7.4% a year after 2010 with a −47% drawdown (SPY 13.4%, −34%).
+3. **Risk parity of QQQ, TLT and gold** (inverse 63 day volatility weights, monthly) returned 9.3% a year at 8.9% volatility (SPY 10.5% at 18.5%), worst drawdown −25%. At 2x (loan at cash + 1.5%) it returned 13.9% at 17.9% volatility, close to QQQ's 14.1% at 26.6%, worst drawdown −46% vs −83%. It lost 38.5% in 2022, when stocks and bonds fell together.
+4. **The unseen era breaks it.** With SPY, long bonds and gold in 1980 to 1992 the same rules lost to SPY at every leverage level (1x 9.7%, 2x 8.9%, SPY 13.5%): gold fell about 60% and borrowing cost around 10% a year.
+5. **Stacking a trend following sleeve** (long/short 12 month time series momentum on six asset classes, 10% target volatility) on top of 100% equity added return in all three eras: QQQ 14.1% to 16.9% (1993 to 2026), SPY 13.5% to 15.2% (1980 to 1992). It keeps the equity crash risk.
+6. **Volatility targeting** cut drawdowns but mostly lowered the Sharpe ratio after 2010. A simple 20% volatility cap on QQQ (no leverage) gave 13.6% a year with a −49% worst drawdown.
+
+Not investment advice. See the limits sections of the reports.
 
 ## Setup
 
@@ -47,8 +58,14 @@ In the Claude cloud environment the key is stored as a network secret for `eodhd
 | `research/10_finalists.py` | Shortlist vs controls: timing luck, rolling 5 years, calendar years |
 | `research/11_current_signals.py` | What each rule holds now, and the EUR view |
 | `research/12_build_report.py` | Builds `report/index.html` from `report/template.html` and the results |
+| `etf/overlay.py` | Loans (`BORROW` at cash + spread), inverse volatility and equal risk contribution weights, volatility targeting, constant leverage, stacking, trend following sleeve |
+| `etf/study.py` | Shared panel, windows (IS 1993 to 2009, OOS 2010 to 2026) and crash episodes for part two |
+| `research/13_efficiency.py` | Volatility drag, rebalancing bonus, families A to D (fixed mixes, risk parity, volatility targeting, levered winners) |
+| `research/14_stacking.py` | Return stacking on SPY and QQQ, levered risk parity, leveraged ETF versions |
+| `research/15_efficiency_shortlist.py` | Shortlist stress tests: timing luck, financing costs, rolling windows, calendar years, 1980 to 1992, EUR, savings plans, current weights |
+| `research/16_build_efficiency_report.py` | Builds `report/efficiency.html` from `report/efficiency_template.html` |
 
-Rerun everything: run the scripts in `research/` in order, then `12_build_report.py`. Outputs land in `results/`.
+Rerun everything: run the scripts in `research/` in order (`12_build_report.py` and `16_build_efficiency_report.py` build the reports). Outputs land in `results/`.
 
 ## Method notes
 
@@ -56,3 +73,4 @@ Rerun everything: run the scripts in `research/` in order, then `12_build_report
 * Costs: 0.10% of the traded amount per trade by default, tested up to 0.50%.
 * Before an ETF existed its returns come from a fund or index tracking the same market (correlation 0.96 to 1.00 in the overlap). A few mutual fund days with unadjusted capital gains distributions are zeroed.
 * Synthetic leverage: L times the daily return minus (L minus 1) times cash plus 0.8% financing spread, minus 0.95% fee; it comes out slightly below the real QLD, TQQQ, SSO and UPRO.
+* Loans in part two cost the 3 month T bill rate plus 1.5% a year (tested at 0.5% and 3.0%); short positions in the trend sleeve are credited the cash rate on proceeds, with no borrow fee.
