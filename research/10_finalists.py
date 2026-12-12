@@ -39,8 +39,8 @@ rows = []
 for off in range(0, 16):
     Mo = P.loc[backtest.signal_dates(P.index, off)]
     for n, W in build(Mo).items():
-        r = backtest.run(P, W, n, start="2001-01-02")
-        for per, (s, e) in {"2001-2026": ("2001-01-01", None), "2001-2012": ("2001-01-01", "2012-12-31"),
+        r = backtest.run(P, W, n, start="2001-08-01")
+        for per, (s, e) in {"2001-2026": ("2001-08-01", None), "2001-2012": ("2001-08-01", "2012-12-31"),
                             "2013-2026": ("2013-01-01", None)}.items():
             eq = r.equity.loc[s:e] if e else r.equity.loc[s:]
             rows.append({"rule": n, "offset": off, "period": per, **fast.quick_stats(eq, cash)})
@@ -53,7 +53,7 @@ print(g.unstack("period").swaplevel(axis=1).sort_index(axis=1).round(3).to_strin
 
 # rolling 5 year windows at offset 0
 M = P.loc[backtest.signal_dates(P.index, 0)]
-res = {n: backtest.run(P, W, n, start="2001-01-02") for n, W in build(M).items()}
+res = {n: backtest.run(P, W, n, start="2001-08-01") for n, W in build(M).items()}
 eqm = pd.DataFrame({n: r.equity for n, r in res.items()}).resample("ME").last()
 r5 = (eqm / eqm.shift(60)) ** (1 / 5) - 1
 r5 = r5.dropna()
@@ -66,7 +66,7 @@ roll.to_csv("results/10_finalists_rolling5y.csv")
 
 # calendar years
 yr = pd.DataFrame({n: r.equity for n, r in res.items()}).resample("YE").last()
-first = pd.DataFrame({n: [r.equity.iloc[0]] for n, r in res.items()}, index=[pd.Timestamp("2000-12-31")])
+first = pd.DataFrame({n: [r.equity.iloc[0]] for n, r in res.items()}, index=[pd.Timestamp("2001-07-31")])
 yr = pd.concat([first, yr]).pct_change().dropna()
 yr.index = yr.index.year
 print("\nCalendar year returns (%):")

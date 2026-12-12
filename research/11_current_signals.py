@@ -52,6 +52,27 @@ txt = "\n".join(lines)
 print(txt)
 Path("results/11_current_signals.txt").write_text(txt + "\n")
 
+
+def holding(W):
+    w = W.iloc[-1]
+    return ", ".join(f"{k} {v:.0%}" for k, v in w[w > 1e-9].items())
+
+
+off, live = rules_at(M.loc[:complete]), rules_at(M)
+ctx = {
+    "complete": str(complete.date()), "last": str(last.date()),
+    "rows": [[n, holding(off[n]), holding(live[n])] for n in off],
+    "qqq_sma10": float(M["QQQ"].loc[:complete].iloc[-1] / M["QQQ"].loc[:complete].rolling(10).mean().iloc[-1] - 1),
+    "qqq_sma200": float(q.iloc[-1] / q.rolling(200).mean().iloc[-1] - 1),
+    "adm": {k: float(v) for k, v in sc.items()},
+    "haa": {k: float(v) for k, v in haa_sc.items()},
+    "ytd": {t: [float(P[t].loc[:complete].iloc[-1] / P[t].loc[:f"{last.year - 1}-12-31"].iloc[-1] - 1),
+                float(P[t].iloc[-1] / P[t].loc[:f"{last.year - 1}-12-31"].iloc[-1] - 1),
+                float(P[t].iloc[-1] / P[t].cummax().iloc[-1] - 1)] for t in ["SPY", "QQQ"]},
+}
+import json  # noqa: E402
+Path("results/11_current_signals.json").write_text(json.dumps(ctx, indent=1))
+
 # EUR view of finalists on extended data
 lab2 = Lab(["SPY", "QQQ", "IEF", "TLT", "IWM", "VEA", "VWO", "VNQ", "DBC", "TIP"], extended=True)
 M2, P2 = lab2.M, lab2.P
@@ -62,7 +83,7 @@ fin = {"SPY buy and hold": S.buy_hold(M2, {"SPY": 1}), "QQQ buy and hold": S.buy
 fx = data.eod("EURUSD.FOREX")["close"].reindex(P2.index).ffill()
 rows = []
 for n, W in fin.items():
-    r = backtest.run(P2, W, n, start="2001-01-02")
+    r = backtest.run(P2, W, n, start="2001-08-01")
     usd = r.equity
     eur = usd / fx.reindex(usd.index)
     for cur, eq in [("USD", usd), ("EUR", eur)]:

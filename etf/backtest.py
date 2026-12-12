@@ -48,6 +48,7 @@ def run(prices: pd.DataFrame, weights: pd.DataFrame, name: str = "strategy",
     idx = prices.index
     W = weights.reindex(columns=prices.columns).fillna(0.0)
     W = W[W.index.isin(idx)]
+    W = _live(W)
     # execution day = signal day + lag trading days
     pos = idx.get_indexer(W.index) + lag
     keep = pos < len(idx)
@@ -108,6 +109,9 @@ def run_contributions(prices: pd.DataFrame, weights: pd.DataFrame, amount: float
     R = prices.pct_change()
     idx = prices.index
     W = weights.reindex(columns=prices.columns).fillna(0.0)
+    W = W[W.index.isin(idx)]
+    dead = W.sum(axis=1) < 0.5  # rule cannot compute yet: the deposit waits in cash
+    W.loc[dead, "CASH"] = 1.0
     pos = idx.get_indexer(W.index) + lag
     keep = pos < len(idx)
     W = W[keep]
@@ -141,6 +145,19 @@ def run_contributions(prices: pd.DataFrame, weights: pd.DataFrame, amount: float
     return {"name": name, "value": value, "flows": flow, "final": value.iloc[-1],
             "invested": flow.sum(), "irr": _irr(flow, value.iloc[-1]),
             "holdings": pd.Series(hv, index=R.columns)}
+
+
+def _live(W: pd.DataFrame) -> pd.DataFrame:
+    """Drop leading rows where the rule had no valid signal yet (all weights 0),
+    so the run starts at the first real signal; any later empty row means cash."""
+    ok = W.sum(axis=1) > 0.5
+    if not ok.any():
+        raise ValueError("rule never produced a valid signal")
+    W = W.loc[ok.idxmax():].copy()
+    dead = W.sum(axis=1) < 0.5
+    if dead.any():
+        W.loc[dead, "CASH"] = 1.0
+    return W
 
 
 def _irr(flows: pd.Series, final: float) -> float:

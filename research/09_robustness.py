@@ -47,7 +47,7 @@ for off in range(0, 16):
     dates = backtest.signal_dates(P.index, off)
     Mo = P.loc[dates]
     for n, f in rules.items():
-        r = backtest.run(P, f(Mo), n, lag=1, start="2001-01-01")
+        r = backtest.run(P, f(Mo), n, lag=1, start="2001-08-01")
         st = fast.quick_stats(r.equity, cash)
         tl.append({"rule": n, "offset": off, **st})
 tl = pd.DataFrame(tl)
@@ -61,9 +61,9 @@ cs = []
 for c in [0, 10, 25, 50]:
     row = {"cost_bps": c}
     for n, f in rules.items():
-        r = backtest.run(P, f(M), n, cost_bps=c, start="2001-01-01")
+        r = backtest.run(P, f(M), n, cost_bps=c, start="2001-08-01")
         row[n] = fast.quick_stats(r.equity, cash)["CAGR"]
-    r = backtest.run(P, daily.sma_switch(P, "QQQ", "QQQ", "IEF", 200, 0.03), "x", cost_bps=c, start="2001-01-01")
+    r = backtest.run(P, daily.sma_switch(P, "QQQ", "QQQ", "IEF", 200, 0.03), "x", cost_bps=c, start="2001-08-01")
     row["QQQ 200d band daily"] = fast.quick_stats(r.equity, cash)["CAGR"]
     cs.append(row)
 cs = pd.DataFrame(cs).set_index("cost_bps")
@@ -89,8 +89,8 @@ items = [("SPY buy and hold", S.buy_hold(M, {"SPY": 1})), ("QQQ buy and hold", S
 ]
 COLS = ["CAGR", "vol", "sharpe", "maxDD", "calmar", "ulcer", "worst_year", "underwater_mo", "win_36m"]
 ens = {}
-for label, s, e in [("2001-2026", "2001-01-01", None), ("2001-2012", "2001-01-01", "2012-12-31"), ("2013-2026", "2013-01-01", None)]:
-    res = {n: lab.run(W, n, start="2001-01-01") for n, W in items}
+for label, s, e in [("Aug 2001-2026", "2001-08-01", None), ("Aug 2001-2012", "2001-08-01", "2012-12-31"), ("2013-2026", "2013-01-01", None)]:
+    res = {n: lab.run(W, n, start="2001-08-01") for n, W in items}
     tab = pd.DataFrame([lab.stats(r, start=s, end=e) for r in res.values()]).set_index("name")
     print(f"\n-- {label}")
     print(metrics.fmt(tab[COLS]).to_string())

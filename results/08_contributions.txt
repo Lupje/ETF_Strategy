@@ -1,0 +1,43 @@
+10 year savings plans, 17 start years (2000..2016):
+                                                  median IRR  worst IRR  best IRR  beat DCA SPY  beat DCA QQQ  median worst drop
+rule                              mode                                                                                          
+DCA QQQ                           new money only        15.2        3.5      23.8         100.0           0.0              -32.7
+QQQ if above 10m SMA, else IEF    full rotation         12.8        7.9      17.3          82.4          17.6              -21.2
+                                  new money only        12.2        4.2      22.1         100.0           5.9              -24.8
+Accelerating dual momentum        full rotation         12.1        7.9      23.2          41.2          35.3              -17.0
+Equity5 top1 12m, no filter       new money only        11.6        7.1      20.1          64.7          23.5              -41.5
+DCA SPY                           new money only        11.1        1.2      16.7           0.0           0.0              -33.3
+Equity5 top1 12m, no filter       full rotation         10.0        6.3      13.5          23.5          23.5              -33.5
+Basket8 top1 13612w               new money only         9.8        5.5      14.2          23.5          23.5              -26.2
+HAA balanced                      full rotation          9.7        5.3      15.3          29.4          23.5              -12.6
+Basket8 top1 12m momentum         new money only         9.3        3.9      15.0          29.4          23.5              -28.6
+Accelerating dual momentum        new money only         8.5        6.4      13.2          23.5          11.8              -29.5
+Basket8 weakest 12m (buy the dip) new money only         7.3        2.7      10.9          23.5          23.5              -20.4
+Equity5 weakest 12m (buy the dip) new money only         6.9        3.0      10.1          29.4           5.9              -34.2
+Basket8 top1 12m momentum         full rotation          6.8        1.4      13.9          23.5          11.8              -23.6
+Equity5 weakest 12m (buy the dip) full rotation          6.8        2.9      11.3          23.5           0.0              -44.2
+Basket8 weakest 12m (buy the dip) full rotation          6.5        0.1      18.8          23.5          23.5              -44.2
+HAA balanced                      new money only         5.9        3.0       7.9          23.5           5.9              -20.0
+Basket8 top1 13612w               full rotation          4.6       -4.2      17.8          23.5          23.5              -23.4
+
+One plan from Jan 2000 to Dec 2026, 500 a month:
+                                                    irr  multiple  worst_drop        final  invested
+rule                              mode                                                              
+DCA QQQ                           new money only  0.147    10.655      -0.480  1726083.639  162000.0
+Accelerating dual momentum        full rotation   0.136     8.742      -0.321  1416149.277  162000.0
+QQQ if above 10m SMA, else IEF    new money only  0.123     6.953      -0.325  1126437.109  162000.0
+                                  full rotation   0.119     6.535      -0.285  1058741.491  162000.0
+Equity5 weakest 12m (buy the dip) new money only  0.115     6.093      -0.492   986999.644  162000.0
+DCA SPY                           new money only  0.110     5.589      -0.475   905460.003  162000.0
+Equity5 top1 12m, no filter       new money only  0.104     4.994      -0.608   809018.293  162000.0
+Basket8 weakest 12m (buy the dip) new money only  0.102     4.840      -0.302   784018.602  162000.0
+Equity5 top1 12m, no filter       full rotation   0.102     4.842      -0.604   784362.534  162000.0
+HAA balanced                      full rotation   0.099     4.617      -0.145   747910.494  162000.0
+Basket8 top1 13612w               new money only  0.087     3.801      -0.472   615823.262  162000.0
+Basket8 top1 12m momentum         new money only  0.083     3.549      -0.462   574965.519  162000.0
+Equity5 weakest 12m (buy the dip) full rotation   0.081     3.431      -0.569   555763.909  162000.0
+Basket8 top1 12m momentum         full rotation   0.079     3.281      -0.317   531588.450  162000.0
+Accelerating dual momentum        new money only  0.077     3.193      -0.370   517339.275  162000.0
+Basket8 top1 13612w               full rotation   0.063     2.547      -0.427   412623.096  162000.0
+HAA balanced                      new money only  0.057     2.301      -0.342   372829.979  162000.0
+Basket8 weakest 12m (buy the dip) full rotation   0.050     2.084      -0.579   337565.983  162000.0

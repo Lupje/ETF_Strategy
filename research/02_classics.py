@@ -37,8 +37,8 @@ def rules(M):
 
 COLS = ["CAGR", "vol", "sharpe", "maxDD", "calmar", "ulcer", "worst_year", "underwater_mo", "win_36m", "switches_yr"]
 out = {}
-for label, ext, start in [("extended 2000-2026 (proxies before ETF inception)", True, "2000-01-01"),
-                          ("ETF era 2008-2026 (real ETFs only)", False, "2008-01-01")]:
+for label, ext, start in [("extended, proxies before ETF inception", True, "2000-01-01"),
+                          ("ETF era, real ETFs only", False, "2008-01-01")]:
     lab = Lab(sorted(tick), extended=ext)
     tab, res = lab.compare(rules(lab.M), start=start)
     print(f"\n=== {label}: common window {tab['start'].iloc[0]} .. {tab['end'].iloc[0]}")

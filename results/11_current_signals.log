@@ -1,0 +1,31 @@
+Data through 2026-12-11.
+
+Official signal, close of 2026-11-30 (held through this month)
+  QQQ 10m trend, else IEF      IEF 100%
+  HAA balanced                 CASH 100%
+  Accelerating dual momentum   TLT 100%
+  GEM dual momentum            EFA 100%
+  Basket8 top1 12m             EEM 100%
+
+If the month ended at the close of 2026-12-11
+  QQQ 10m trend, else IEF      IEF 100%
+  HAA balanced                 CASH 100%
+  Accelerating dual momentum   TLT 100%
+  GEM dual momentum            SPY 100%
+  Basket8 top1 12m             VNQ 100%
+
+QQQ vs its 10 month SMA at 2026-11-30: -3.4%
+QQQ vs its 200 day SMA at 2026-12-11: -6.5%
+ADM scores at 2026-11-30 (1+3+6 month returns): SPY -9.9%, SCZ -17.8%, TLT -2.7%
+HAA momentum at 2026-11-30 (13612U): DBC +3.1%, VNQ +2.5%, CASH +1.7%, SPY -0.4%, IWM -0.7%, IEF -0.8%, TIP -1.2%, VEA -1.4%, TLT -2.0%, VWO -3.5%
+SPY: +8.3% year to 2026-11-30, +4.2% year to 2026-12-11, -9.5% from its high
+QQQ: +7.5% year to 2026-11-30, +4.6% year to 2026-12-11, -15.7% from its high
+
+2001-2026 in USD vs in EUR (unhedged):
+                         CAGR       maxDD         vol      
+currency                  EUR   USD   EUR   USD   EUR   USD
+rule                                                       
+50 QQQ + 50 HAA          11.0  11.9 -36.7 -30.7  17.8  14.7
+QQQ 10m trend, else IEF  11.0  11.9 -31.5 -28.6  20.0  17.1
+QQQ buy and hold         11.1  12.0 -59.2 -54.3  25.6  23.5
+SPY buy and hold          8.2   9.1 -55.4 -55.2  21.0  19.0

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF rotation backtests</title>
+<meta name="claude:search" content="A research report on monthly ETF rotation strategies backtested on 25 years of daily data, compared with holding SPY or QQQ. It has an interactive chart to pick a rule and a decade, a scatter of 2,860 strategy variants, drawdown and leverage tables, savings plan results and the current signals. It looks like technical drafting paper with blue plots and one red marker. Also called a backtest report, tactical asset allocation study or dual momentum analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#E6E8E1; --panel:#DBDFD3;
+  --ink:#16211C; --ink-soft:#4A574F;
+  --rule:#C0C6B8; --rule-fine:#CDD2C5;
+  --plot:#1F4A6B; --plot-soft:#6F93AC;
+  --signal:#B8442B; --signal-soft:#D9A08F;
+  --max-line:66ch;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(to right,var(--rule-fine) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--rule-fine) 1px,transparent 1px);
+  background-size:28px 28px;opacity:.5}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px 120px}
+h1,h2,h3,.ui,button,nav{font-family:Archivo,"Helvetica Neue",sans-serif;font-feature-settings:"tnum" 1}
+h1{font-size:clamp(34px,6.2vw,62px);font-weight:700;line-height:1.02;letter-spacing:-.028em;margin:0 0 18px;max-width:15ch}
+h2{font-size:clamp(23px,3.2vw,31px);font-weight:600;letter-spacing:-.02em;line-height:1.14;margin:0 0 14px;max-width:22ch}
+h3{font-size:16px;font-weight:600;letter-spacing:-.005em;margin:0 0 8px}
+p{max-width:var(--max-line);margin:0 0 17px}
+.lede{font-size:20px;line-height:1.55;max-width:60ch;color:var(--ink-soft)}
+strong{font-weight:600}
+code{font-family:Archivo,monospace;font-weight:500;background:var(--panel);padding:1px 6px;border-radius:2px;font-size:.94em;font-feature-settings:"tnum" 1}
+a{color:var(--plot)}
+header{padding:76px 0 40px;border-bottom:2px solid var(--ink)}
+.stamp{font-family:Archivo,sans-serif;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:28px}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--rule);font-size:13px;font-weight:500;white-space:nowrap;background:var(--paper)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none}
+nav.scroll a:hover{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+@media(max-width:760px){.figs{grid-template-columns:1fr}}
+.fig{border-top:1.5px solid var(--ink);padding-top:12px}
+.fig b{display:block;font-family:Archivo,sans-serif;font-size:clamp(32px,5vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.05;font-feature-settings:"tnum" 1}
+.fig span{font-family:Archivo,sans-serif;font-size:13.5px;color:var(--ink-soft);line-height:1.4;display:block;margin-top:6px}
+.plate{padding:64px 0;border-bottom:1px solid var(--rule)}
+.plate-head{display:flex;gap:18px;align-items:baseline;margin-bottom:26px}
+.plate-num{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;color:var(--signal);border:1.5px solid var(--signal);border-radius:50%;width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;margin-top:4px}
+.rig{display:grid;grid-template-columns:270px minmax(0,1fr);border:1.5px solid var(--ink);background:var(--paper);margin:28px 0}
+.rig-controls{padding:22px;border-right:1.5px solid var(--ink);background:var(--panel)}
+.rig-view{padding:18px 20px 12px;min-width:0}
+.rig-full{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.rig{grid-template-columns:minmax(0,1fr)}.rig-controls{border-right:none;border-bottom:1.5px solid var(--ink)}}
+.ctl-label{font-family:Archivo,sans-serif;font-size:13px;font-weight:500;margin:0 0 8px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+.presets button{font-size:13px;font-weight:500;background:transparent;border:1px solid var(--ink);color:var(--ink);padding:8px 10px;min-height:40px;cursor:pointer;border-radius:2px;text-align:left}
+.presets button:hover,.presets button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.presets button:focus-visible{outline:2px solid var(--plot);outline-offset:2px}
+.stackbtn{flex-direction:column}.stackbtn button{width:100%}
+.readout{display:flex;align-items:baseline;gap:12px;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.readout-num{font-family:Archivo,sans-serif;font-size:clamp(38px,7vw,58px);font-weight:700;letter-spacing:-.035em;line-height:1;font-feature-settings:"tnum" 1}
+.readout-label{font-family:Archivo,sans-serif;font-size:13px;color:var(--ink-soft);max-width:34ch;line-height:1.35}
+.derived{border-top:1px solid var(--rule);margin-top:4px;padding-top:14px;font-family:Archivo,sans-serif;font-size:13px}
+.derived-row{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}
+.derived-row span:last-child{font-weight:600;font-feature-settings:"tnum" 1;text-align:right}
+.ruledesc{font-size:15px;color:var(--ink-soft);margin:10px 0 4px;max-width:70ch}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{stroke:var(--ink);stroke-width:1.2}
+.gl{stroke:var(--rule);stroke-width:.8}
+.tick{font-family:Archivo,sans-serif;font-size:11px;fill:var(--ink-soft);font-feature-settings:"tnum" 1}
+.axlab{font-family:Archivo,sans-serif;font-size:11.5px;font-weight:500;fill:var(--ink-soft)}
+.curve{fill:none;stroke:var(--plot);stroke-width:2.4;stroke-linejoin:round}
+.curve-soft{fill:none;stroke:var(--plot-soft);stroke-width:1.6;stroke-linejoin:round}
+.area{fill:var(--plot);opacity:.16}
+.marker-line{stroke:var(--signal);stroke-width:1;stroke-dasharray:3 3}
+.marker-dot{fill:var(--signal);stroke:var(--ink);stroke-width:1.4}
+.annot{font-family:Archivo,sans-serif;font-size:12px;font-weight:600;fill:var(--signal);font-feature-settings:"tnum" 1}
+.ink-label{font-family:Archivo,sans-serif;font-size:12px;font-weight:600;fill:var(--ink);font-feature-settings:"tnum" 1}
+.thresh{stroke:var(--signal-soft);stroke-width:1.2;stroke-dasharray:5 3}
+.dot{fill:var(--plot-soft);opacity:.5}
+.bar{fill:var(--plot)}
+.bar-out{fill:none;stroke:var(--plot-soft);stroke-width:1;stroke-dasharray:2 2}
+.range{stroke:var(--plot);stroke-width:3;stroke-linecap:round}
+.med{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.note{border-left:2px solid var(--signal);padding:2px 0 2px 18px;margin:26px 0;max-width:var(--max-line);font-size:16.5px}
+.note p:last-child{margin-bottom:0}
+.eq{font-family:Archivo,sans-serif;font-size:clamp(16px,2.4vw,21px);font-weight:500;padding:18px 22px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin:26px 0;letter-spacing:-.01em;font-feature-settings:"tnum" 1}
+.eq em{font-style:normal;color:var(--signal);font-weight:600}
+.eq div+div{margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:18px 0 24px;font-family:Archivo,sans-serif;font-size:14px;font-feature-settings:"tnum" 1}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--ink);padding:8px 12px 8px 0;vertical-align:bottom;line-height:1.25}
+td{padding:7px 12px 7px 0;border-bottom:1px solid var(--rule-fine);vertical-align:top}
+td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
+td:first-child{min-width:11em}
+tr.hl td{font-weight:600}
+caption{caption-side:top;text-align:left;font-family:Archivo,sans-serif;font-size:13px;color:var(--ink-soft);padding-bottom:6px}
+.cap{font-family:Archivo,sans-serif;font-size:13px;color:var(--ink-soft);margin:-8px 0 18px;max-width:80ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+pre.sig{font-family:Archivo,sans-serif;font-size:13.5px;line-height:1.55;background:var(--panel);border:1.5px solid var(--ink);padding:16px 18px;white-space:pre-wrap;font-feature-settings:"tnum" 1;margin:20px 0}
+.limits{max-width:var(--max-line)}
+.limits div{padding:15px 0;border-bottom:1px solid var(--rule-fine)}
+.limits div:last-child{border-bottom:none}
+.limits p{font-size:16px;margin:0;color:var(--ink-soft)}
+footer{padding-top:44px;border-top:2px solid var(--ink);margin-top:20px;color:var(--ink-soft);font-size:14.5px}
+footer p{max-width:var(--max-line)}
+@media(max-width:600px){table{font-size:12.5px}td,th{padding-right:8px}}
+@media(prefers-reduced-motion:no-preference){.curve,.marker-dot{transition:d .12s linear,cx .12s linear,cy .12s linear}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="stamp" id="stamp">ETF rotation research on EODHD end of day data</div>
+  <h1>Rotation buys calmer crashes, not reliable extra return</h1>
+  <p class="lede">I backtested the published ETF rotation rules, a sweep of 2,860 variants, leverage, and the monthly "put new money into the model's pick" plan, against simply holding SPY or QQQ. The edge that survives every test is smaller drawdowns. Extra return showed up in one era and vanished in the next.</p>
+  <div class="figs">
+    <div class="fig"><b id="f1">0.5%</b><span id="f1l">of 2,860 rotation variants beat SPY from 2013 to 2026.</span></div>
+    <div class="fig"><b id="f2">−0.34</b><span>rank correlation between a variant's return in 2000 to 2012 and in 2013 to 2026. Past winners did not stay winners.</span></div>
+    <div class="fig"><b id="f3">−32%</b><span id="f3l">worst drawdown of the best robust rules since 2001, against −55% for SPY, at a higher return than SPY.</span></div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#explore">Explore</a><a href="#sweep">2,860 variants</a><a href="#insurance">Trend as insurance</a><a href="#leverage">Leverage</a><a href="#plans">Monthly plans</a><a href="#luck">Calendar luck</a><a href="#shortlist">Shortlist</a><a href="#now">Signals now</a><a href="#nl">From the Netherlands</a><a href="#limits">Limits</a>
+</nav>
+
+<section class="plate" id="explore">
+  <div class="plate-head"><div class="plate-num">1</div><h2>Pick a rule, pick a decade</h2></div>
+  <p>Every curve is a real backtest: signals at a month end close, trades at the next day's close, 0.10% cost on every trade, dividends reinvested. Before an ETF existed, its history is extended with the Vanguard index fund or index it tracks (correlation 0.98 to 1.00 where they overlap). Switch the decade and watch the ranking flip. These curves rebalance on the last trading day of each month; the shortlist further down gives the median over 16 rebalance days, so its figures differ slightly.</p>
+  <div class="rig">
+    <div class="rig-controls">
+      <p class="ctl-label">Rule</p>
+      <div class="presets stackbtn" id="rulebtns"></div>
+      <p class="ctl-label">Period</p>
+      <div class="presets" id="perbtns"></div>
+      <p class="ctl-label">Compare with</p>
+      <div class="presets" id="cmpbtns"></div>
+    </div>
+    <div class="rig-view">
+      <div class="readout"><div class="readout-num" id="ro">0%</div><div class="readout-label" id="rol">a year, compounded</div></div>
+      <div class="derived" id="derived"></div>
+      <svg id="growth" viewBox="0 0 640 300" role="img" aria-label="Growth of one unit invested in the chosen rule and the comparison, log scale"></svg>
+      <svg id="dd" viewBox="0 0 640 170" role="img" aria-label="Drawdown from the previous peak for the chosen rule and the comparison"></svg>
+      <p class="ruledesc" id="desc"></p>
+    </div>
+  </div>
+  <div class="eq">
+    <div>Trend filter: hold <em>QQQ</em> while price &gt; average of the last 10 month end prices, else <em>IEF</em></div>
+    <div>Momentum score (13612U) = ( r<sub>1</sub> + r<sub>3</sub> + r<sub>6</sub> + r<sub>12</sub> ) ÷ 4, with r<sub>n</sub> the total return over n months</div>
+  </div>
+  <div class="note"><p>Drawdown here means the fall from the previous peak, measured on month end values, so daily lows (March 2020, for example) sit a few points deeper. The tables below use daily data.</p></div>
+</section>
+
+<section class="plate" id="sweep">
+  <div class="plate-head"><div class="plate-num">2</div><h2>2,860 variants: brilliant until 2012, beaten since</h2></div>
+  <p>To avoid fooling myself with one lucky rule, I fixed a grid in advance: 8 baskets of ETFs, 10 momentum scores, holding the top 1, 2 or 3, three kinds of absolute filter and six choices of safe haven. Each dot is one variant. Across: its Sharpe ratio (return above cash per unit of volatility) in 2000 to 2012. Up: the same in 2013 to 2026.</p>
+  <div class="rig rig-full"><div class="rig-view">
+    <svg id="scatter" viewBox="0 0 640 400" role="img" aria-label="Scatter of in sample against out of sample Sharpe ratio for 2,860 rotation variants, with SPY thresholds"></svg>
+  </div></div>
+  <div class="scroll"><table id="wintab"></table></div>
+  <div class="note"><p id="sweepnote"></p></div>
+</section>
+
+<section class="plate" id="insurance">
+  <div class="plate-head"><div class="plate-num">3</div><h2>The trend filter is insurance, not extra return</h2></div>
+  <p>The one thing that carried over from one era to the next was drawdown control. To check that this is not just QQQ hindsight, the same rule (hold the ETF while it closes above its 200 day average, with a 3% band, else IEF) was applied to 17 ETFs from 2000. Dashed outline: worst drawdown when simply held. Solid bar: with the filter.</p>
+  <div class="rig rig-full"><div class="rig-view">
+    <svg id="bars" viewBox="0 0 640 520" role="img" aria-label="Paired bars of worst drawdown for 17 ETFs held versus with a trend filter"></svg>
+  </div></div>
+  <div class="note"><p id="insnote"></p></div>
+</section>
+
+<section class="plate" id="leverage">
+  <div class="plate-head"><div class="plate-num">4</div><h2>Leverage: spectacular since 2013, ruinous in 2000</h2></div>
+  <p>The famous "leveraged Nasdaq with a 200 day average" strategy looks unbeatable on data since 2010. Leveraged funds are rebuilt here from daily QQQ returns, with fees and financing set slightly worse than the real QLD and TQQQ (correlation 0.9997), so they can be run through the dot-com crash.</p>
+  <div class="scroll"><table id="levtab"></table></div>
+  <div class="note"><p>Held without a filter, 3x QQQ went to zero in 2000 to 2002 and 2x lost 99%. With the filter it survived, but still fell 64% to 84% because the Nasdaq crashed in bursts with sharp bear market rallies that pulled the rule back in. A plateau of parameters gives similar results, so this is not one unlucky setting. Over 1993 to 2026 the 2x version returned far more than anything else here, but you had to sit through losing two thirds of the account.</p></div>
+</section>
+
+<section class="plate" id="plans">
+  <div class="plate-head"><div class="plate-num">5</div><h2>Your idea: new money into the model's pick</h2></div>
+  <p>Each month $500 goes in. In "new money" plans, only the deposit follows the signal and nothing is ever sold (cheap, no tax events). Each plan runs 10 years, started in every year from 2000 to 2016, so the table shows the spread of outcomes rather than one lucky path. IRR is the yearly return on the money actually deposited.</p>
+  <div class="scroll"><table id="plantab"></table></div>
+  <div class="note"><p id="plannote"></p></div>
+</section>
+
+<section class="plate" id="luck">
+  <div class="plate-head"><div class="plate-num">6</div><h2>The calendar is a hidden parameter</h2></div>
+  <p>Published backtests rebalance on the last trading day of the month. Running exactly the same rules 1 to 15 trading days earlier changes nothing about their logic, only their luck. Line: range of yearly return across the 16 rebalance days, August 2001 to December 2026. Circle: median.</p>
+  <div class="rig rig-full"><div class="rig-view">
+    <svg id="luckchart" viewBox="0 0 640 300" role="img" aria-label="Range of yearly return across 16 rebalance days for six rules"></svg>
+  </div></div>
+  <div class="scroll"><table id="costtab"></table></div>
+  <div class="note"><p id="lucknote"></p></div>
+</section>
+
+<section class="plate" id="shortlist">
+  <div class="plate-head"><div class="plate-num">7</div><h2>The shortlist, stress tested</h2></div>
+  <p>These survived the earlier tests. Each figure is the median over the 16 rebalance days, and the worst drawdown is the worst of them. Controls with a fixed QQQ and bond mix show whether a rule adds anything beyond plain diversification. The shortlist was chosen after seeing earlier results, so treat this as a fragility check, not a clean out of sample test.</p>
+  <div class="scroll"><table id="shorttab"></table></div>
+  <div class="scroll"><table id="rolltab"></table></div>
+  <div class="note"><p>Against SPY, the core and satellite blend and the QQQ trend rule win on every column over the full period, and match or beat it since 2013. Against QQQ, nothing on this list won on return since 2013. What they buy is a worst five years that stayed positive, and a drawdown near a third instead of a half.</p></div>
+  <details><summary class="ui" style="cursor:pointer;font-size:14px;font-weight:500">Calendar year returns</summary>
+    <div class="scroll"><table id="yeartab"></table></div>
+  </details>
+</section>
+
+<section class="plate" id="now">
+  <div class="plate-head"><div class="plate-num">8</div><h2>What the rules hold now</h2></div>
+  <p>The same rules on real ETF data only. A rule signals at a month end close and trades the next day, so the official position for December is the one from the 30 November close. These are mechanical outputs, not recommendations.</p>
+  <div class="scroll"><table id="sigtab"></table></div>
+  <div class="derived" id="sigctx" style="max-width:640px"></div>
+  <div class="note"><p>Most rules have stepped out of US stocks: QQQ sits below its 10 month and 200 day averages after falling from its high. That is exactly the situation where trend rules either dodge a deeper fall (the QQQ trend rule did in 2002, 2008 and 2018) or get whipsawed back in at higher prices (the same rule in 2015, 2016, 2019 and 2025). History has had plenty of both.</p></div>
+</section>
+
+<section class="plate" id="nl">
+  <div class="plate-head"><div class="plate-num">9</div><h2>Running it from the Netherlands</h2></div>
+  <p>The backtests use US listed ETFs because their histories are long. As a retail investor in the EU you generally cannot buy them, because they lack the required key information document. UCITS versions track the same indexes: for example the iShares Core S&amp;P 500, iShares Nasdaq 100 or Invesco EQQQ Nasdaq 100 funds, and an iShares $ Treasury 7 to 10 year fund for IEF. A signal computed on the US ETF can drive the trade in the UCITS twin.</p>
+  <div class="scroll"><table id="eurtab"></table></div>
+  <p>In euros, unhedged, everything returned roughly 0.9 points a year less and drew down a few points deeper, because the dollar ended this period weaker against the euro than at its start. The ranking did not change. Box 3 taxes wealth rather than individual sales today, so switching does not trigger a tax bill on its own. Check how the planned move to taxing actual returns treats it before relying on that.</p>
+</section>
+
+<section class="plate" id="limits">
+  <div class="plate-head"><div class="plate-num">10</div><h2>What this cannot tell you</h2></div>
+  <div class="limits">
+    <div><h3>QQQ's past is not a law</h3><p>The rules that held up best all lean on the Nasdaq 100, the index that won the last 25 years. A trend filter on QQQ beat QQQ mainly because QQQ had two huge crashes to dodge. If the next leader is elsewhere, a QQQ based rule will not find it.</p></div>
+    <div><h3>Proxy history before 2008</h3><p>Before each ETF existed, its returns come from a mutual fund or index tracking the same market, with a few bad distribution days removed. Correlations are 0.96 to 1.00, but levels can differ by up to a point a year.</p></div>
+    <div><h3>Searching is overfitting</h3><p>Testing many ideas and reporting the best guarantees that the best looks better than it will be. The sweep and the era split show how large that effect is here: large enough to reverse the ranking.</p></div>
+    <div><h3>Costs, taxes and behaviour</h3><p>Costs are 0.10% per trade, with sensitivity shown up to 0.50%. Spreads in a panic, currency costs and broker fees vary. The hardest cost is behavioural: every rule here had years of lagging the index, and many people quit at exactly the wrong moment.</p></div>
+    <div><h3>No forecast</h3><p>A backtest says how rules would have behaved on one history. It cannot say which era comes next, and the answer to "rotation or buy and hold" depends almost entirely on that.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p id="foot">An educational backtest, not investment advice. Data from EODHD end of day prices with dividends and splits.</p>
+  <p>Code and every number on this page: the <code>ETF_Strategy</code> repository, scripts in <code>research/</code>, outputs in <code>results/</code>.</p>
+</footer>
+</div>
+
+<script>
+{
+"use strict";
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e;};
+const clear=s=>{while(s.firstChild)s.removeChild(s.firstChild);};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=(x,d=1)=>(x<0?"−":"")+Math.abs(x*100).toFixed(d)+"%";
+const num=(x,d=2)=>(x<0?"−":"")+Math.abs(x).toFixed(d);
+const money=x=>"$"+Math.round(x/1000).toLocaleString("en-US")+"k";
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const asofTxt=(()=>{const [y,m,d]=D.asof.split("-");return (+d)+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][+m-1]+" "+y;})();
+$("stamp").textContent="ETF rotation research on EODHD end of day data through "+asofTxt;
+$("foot").textContent="An educational backtest, not investment advice. Data from EODHD end of day prices with dividends and splits, as of "+asofTxt+". Returns are in US dollars unless stated.";
+
+function table(id,head,rows,opts={}){
+  const t=$(id);
+  let h=(opts.caption?`<caption>${esc(opts.caption)}</caption>`:"")+"<thead><tr>"+head.map(c=>`<th>${esc(c)}</th>`).join("")+"</tr></thead><tbody>";
+  h+=rows.map(r=>`<tr${opts.hl&&opts.hl(r)?' class="hl"':""}>`+r.map(c=>`<td>${esc(c)}</td>`).join("")+"</tr>").join("");
+  t.innerHTML=h+"</tbody>";
+}
+
+const NICE={"QQQ 10m SMA else IEF":"QQQ 10 month trend","Accelerating dual mom":"Accelerating dual momentum","Basket8 top3 12m":"Basket of 8, top 3","Basket8 top1 12m":"Basket of 8, top 1","HAA balanced":"HAA","QQQ 10m trend, else IEF":"QQQ 10 month trend","GEM dual momentum":"GEM dual momentum","QQQ 200d band daily":"QQQ 200 day trend"};
+const nice=s=>NICE[s]||s;
+/* ---------- plate 1: explorer ---------- */
+const SR=D.series, dates=SR.dates;
+const rules=SR.rules, byKey=Object.fromEntries(rules.map(r=>[r.key,r]));
+const lastY=dates[dates.length-1].slice(0,4);
+const cut=dates.findIndex(d=>d.startsWith("2012-12"));
+const periods=[{k:"full",n:"Aug 2001 to "+lastY,a:0,b:dates.length-1},
+  {k:"early",n:"Aug 2001 to 2012",a:0,b:cut},
+  {k:"late",n:"2013 to "+lastY,a:cut,b:dates.length-1}];
+const yrsOf=p=>(Date.parse(dates[p.b])-Date.parse(dates[p.a]))/(365.25*864e5);
+const S={rule:"core",per:"full",cmp:"spy"};
+function btns(id,items,key){
+  $(id).innerHTML=items.map(i=>`<button type="button" data-v="${esc(i.k)}">${esc(i.n)}</button>`).join("");
+  $(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[key]=b.dataset.v;render();});
+}
+btns("rulebtns",rules.filter(r=>r.key!=="spy").map(r=>({k:r.key,n:r.name})),"rule");
+btns("perbtns",periods,"per");
+btns("cmpbtns",[{k:"spy",n:"SPY"},{k:"qqq",n:"QQQ"}],"cmp");
+function slice(key,p){const v=byKey[key].v.slice(p.a,p.b+1);const b=v[0];return v.map(x=>x/b);}
+function stats(v,yrs){const cagr=Math.pow(v[v.length-1],1/yrs)-1;let pk=-1,mdd=0,mi=0;
+  v.forEach((x,i)=>{if(x>pk)pk=x;const d=x/pk-1;if(d<mdd){mdd=d;mi=i;}});return{cagr,mdd,mi,fin:v[v.length-1]};}
+function axisX(svg,L,pw,T,ph,p){
+  const a=+dates[p.a].slice(0,4),b=+dates[p.b].slice(0,4),step=(b-a)>14?4:2;
+  for(let y=Math.ceil((a+1)/step)*step;y<=b;y+=step){const i=dates.findIndex(d=>d.startsWith(y+"-01"));if(i<=p.a)continue;
+    const x=L+(i-p.a)/(p.b-p.a)*pw;svg.appendChild(el("line",{x1:x,x2:x,y1:T+ph,y2:T+ph+5,"class":"ax"}));
+    svg.appendChild(el("text",{x:x,y:T+ph+18,"class":"tick","text-anchor":"middle"},String(y)));}
+}
+function drawGrowth(v,c,p){
+  const svg=$("growth");clear(svg);const W=640,H=300,L=46,R=70,T=12,B=30,pw=W-L-R,ph=H-T-B;
+  const all=v.concat(c),lo=Math.min(...all),hi=Math.max(...all);
+  const l0=Math.floor(Math.log2(Math.min(lo,1))),l1=Math.ceil(Math.log2(hi));
+  const X=i=>L+i/(v.length-1)*pw,Y=x=>T+ph-(Math.log2(x)-l0)/(l1-l0)*ph;
+  for(let k=l0;k<=l1;k++){const yv=Math.pow(2,k);svg.appendChild(el("line",{x1:L,x2:L+pw,y1:Y(yv),y2:Y(yv),"class":"gl"}));
+    svg.appendChild(el("text",{x:L-8,y:Y(yv)+4,"class":"tick","text-anchor":"end"},(yv<1?yv.toFixed(2):yv)+"×"));}
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:T+ph,y2:T+ph,"class":"ax"}));
+  svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:T+ph,"class":"ax"}));
+  axisX(svg,L,pw,T,ph,p);
+  svg.appendChild(el("text",{x:L+4,y:T+10,"class":"axlab"},"growth of 1, log scale"));
+  const path=a=>a.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x).toFixed(1)).join(" ");
+  svg.appendChild(el("path",{d:path(c),"class":"curve-soft"}));
+  svg.appendChild(el("path",{d:path(v),"class":"curve"}));
+  const n=v.length-1,cy=Y(c[n]),vy=Y(v[n]);
+  svg.appendChild(el("text",{x:X(n)+8,y:(Math.abs(cy-vy)<14?(cy>vy?cy+10:cy-4):cy+4),"class":"tick"},S.cmp.toUpperCase()+" "+c[n].toFixed(1)+"×"));
+  svg.appendChild(el("circle",{cx:X(n),cy:vy,r:5,"class":"marker-dot"}));
+  svg.appendChild(el("text",{x:X(n)+8,y:(Math.abs(cy-vy)<14?(vy>=cy?vy+10:vy-4):vy+4),"class":"annot"},v[n].toFixed(1)+"×"));
+}
+function drawDD(v,c,p){
+  const svg=$("dd");clear(svg);const W=640,H=170,L=46,R=70,T=10,B=26,pw=W-L-R,ph=H-T-B;
+  const dd=a=>{let pk=-1;return a.map(x=>{pk=Math.max(pk,x);return x/pk-1;});};
+  const dv=dd(v),dc=dd(c),lo=Math.min(-0.2,Math.floor(Math.min(...dv,...dc)*10)/10);
+  const X=i=>L+i/(v.length-1)*pw,Y=x=>T+(x/lo)*ph;
+  for(let g=0;g>=lo-1e-9;g-=0.2){svg.appendChild(el("line",{x1:L,x2:L+pw,y1:Y(g),y2:Y(g),"class":"gl"}));
+    svg.appendChild(el("text",{x:L-8,y:Y(g)+4,"class":"tick","text-anchor":"end"},pct(g,0)));}
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:T,y2:T,"class":"ax"}));
+  axisX(svg,L,pw,T,ph,p);
+  svg.appendChild(el("path",{d:"M"+X(0)+" "+Y(0)+" "+dv.map((x,i)=>"L"+X(i).toFixed(1)+" "+Y(x).toFixed(1)).join(" ")+" L"+X(dv.length-1)+" "+Y(0)+"Z","class":"area"}));
+  svg.appendChild(el("path",{d:dc.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x).toFixed(1)).join(" "),"class":"curve-soft"}));
+  svg.appendChild(el("path",{d:dv.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x).toFixed(1)).join(" "),"class":"curve","style":"stroke-width:1.6"}));
+  let mi=0;dv.forEach((x,i)=>{if(x<dv[mi])mi=i;});
+  const d=dates[p.a+mi],lab=pct(dv[mi],0)+" in "+MON[+d.slice(5,7)-1]+" "+d.slice(0,4);
+  const tx=X(mi)>L+pw-120?X(mi)-8:X(mi)+8;
+  svg.appendChild(el("text",{x:tx,y:Math.min(Y(dv[mi])+14,T+ph-2),"class":"ink-label","text-anchor":X(mi)>L+pw-120?"end":"start"},lab));
+  svg.appendChild(el("text",{x:L+pw+8,y:T+10,"class":"axlab"},"drawdown"));
+}
+function render(){
+  for(const [id,key] of [["rulebtns","rule"],["perbtns","per"],["cmpbtns","cmp"]])
+    $(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S[key]));
+  const p=periods.find(x=>x.k===S.per),v=slice(S.rule,p),c=slice(S.cmp,p),m=yrsOf(p);
+  const a=stats(v,m),b=stats(c,m),o=stats(slice(S.cmp==="spy"?"qqq":"spy",p),m);
+  $("ro").textContent=pct(a.cagr);
+  $("rol").textContent="a year, compounded, "+p.n+". "+S.cmp.toUpperCase()+": "+pct(b.cagr)+".";
+  const other=S.cmp==="spy"?"QQQ":"SPY";
+  $("derived").innerHTML=[["Worst drawdown, rule",pct(a.mdd,0)],["Worst drawdown, "+S.cmp.toUpperCase(),pct(b.mdd,0)],
+    ["Growth of 1, rule and "+S.cmp.toUpperCase(),a.fin.toFixed(2)+"× and "+b.fin.toFixed(2)+"×"],[other+" in the same period",pct(o.cagr)+" a year, "+pct(o.mdd,0)+" worst"]]
+    .map(r=>`<div class="derived-row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("");
+  $("desc").textContent=byKey[S.rule].desc;
+  drawGrowth(v,c,p);drawDD(v,c,p);
+}
+render();
+
+/* ---------- plate 2: sweep ---------- */
+const sc=D.scatter;
+(function(){
+  const svg=$("scatter");const W=640,H=400,L=50,R=16,T=14,B=46,pw=W-L-R,ph=H-T-B;
+  const x0=-0.3,x1=1.2,y0=-0.3,y1=1.0;
+  const X=v=>L+(v-x0)/(x1-x0)*pw,Y=v=>T+ph-(v-y0)/(y1-y0)*ph;
+  for(let g=-0.2;g<=1.0001;g+=0.2){svg.appendChild(el("line",{x1:L,x2:L+pw,y1:Y(g),y2:Y(g),"class":"gl"}));
+    svg.appendChild(el("text",{x:L-8,y:Y(g)+4,"class":"tick","text-anchor":"end"},num(g,1)));}
+  for(let g=-0.2;g<=1.2001;g+=0.2){const x=X(g);svg.appendChild(el("line",{x1:x,x2:x,y1:T+ph,y2:T+ph+5,"class":"ax"}));
+    svg.appendChild(el("text",{x:x,y:T+ph+18,"class":"tick","text-anchor":"middle"},num(g,1)));}
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:T+ph,y2:T+ph,"class":"ax"}));
+  svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:T+ph,"class":"ax"}));
+  svg.appendChild(el("text",{x:L+pw,y:T+ph+38,"class":"axlab","text-anchor":"end"},"Sharpe ratio 2000 to 2012 (where the rule was chosen)"));
+  svg.appendChild(el("text",{x:L+6,y:T+12,"class":"axlab"},"Sharpe ratio 2013 to 2026"));
+  const g=el("g",{});sc.pts.forEach(p=>{if(p[0]>=x0&&p[0]<=x1&&p[1]>=y0&&p[1]<=y1)g.appendChild(el("circle",{cx:X(p[0]).toFixed(1),cy:Y(p[1]).toFixed(1),r:1.8,"class":"dot"}));});svg.appendChild(g);
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:Y(sc.spy_oos),y2:Y(sc.spy_oos),"class":"thresh"}));
+  svg.appendChild(el("text",{x:L+pw-4,y:Y(sc.spy_oos)-6,"class":"axlab","text-anchor":"end"},"SPY 2013 to 2026: "+num(sc.spy_oos)+", QQQ: "+num(sc.qqq_oos)));
+  svg.appendChild(el("line",{x1:X(sc.spy_is),x2:X(sc.spy_is),y1:T,y2:T+ph,"class":"thresh"}));
+  svg.appendChild(el("text",{x:X(sc.spy_is)+6,y:Y(-0.24),"class":"axlab"},"SPY 2000 to 2012: "+num(sc.spy_is)));
+  const bx=X(sc.best[0]),by=Y(sc.best[1]);
+  svg.appendChild(el("circle",{cx:bx,cy:by,r:5.5,"class":"marker-dot"}));
+  svg.appendChild(el("text",{x:bx-10,y:by-12,"class":"annot","text-anchor":"end"},"best pick in 2000 to 2012: "+num(sc.best[0])+", then "+num(sc.best[1])));
+})();
+table("wintab",["Period","Beat SPY on return","Beat QQQ on return","Beat SPY on Sharpe","Smaller drawdown than SPY","Median variant, a year","SPY, a year","QQQ, a year"],
+  D.wins.map(w=>[w[0],pct(w[1]),pct(w[2]),pct(w[3]),pct(w[4]),pct(w[5]),pct(w[6]),pct(w[7])]),{caption:"Share of the "+sc.n.toLocaleString("en-US")+" variants"});
+$("f1").textContent=pct(D.wins[1][1]);
+$("f1l").textContent="of "+sc.n.toLocaleString("en-US")+" rotation variants beat SPY from 2013 to 2026. From 2000 to 2012, "+pct(D.wins[0][1],0)+" did.";
+$("f2").textContent=num(D.rho.CAGR);
+$("sweepnote").textContent="Rank correlation between the two eras: "+num(D.rho.CAGR)+" for return, "+num(D.rho.sharpe)+" for Sharpe, "+num(D.rho.maxDD)+" for worst drawdown. The best tenth of variants in 2000 to 2012 had a median later Sharpe of "+num(D.deciles[9])+", the worst tenth "+num(D.deciles[0])+": being top of the class told you nothing. Only drawdown rank persisted. The best 2000 to 2012 variant ("+sc.best_name+") was a sensible rule, and it still lagged SPY afterwards.";
+
+/* ---------- plate 3: trend as insurance ---------- */
+(function(){
+  const rows=D.trend_assets.slice().sort((a,b)=>a[3]-b[3]);
+  const svg=$("bars");const W=640,L=56,R=110,T=10,rowH=29,H=T+rows.length*rowH+46,pw=W-L-R;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const X=v=>L+Math.abs(v)*pw;
+  for(let g=0;g<=1.0001;g+=0.2){svg.appendChild(el("line",{x1:X(g),x2:X(g),y1:T,y2:T+rows.length*rowH,"class":"gl"}));
+    svg.appendChild(el("text",{x:X(g),y:T+rows.length*rowH+16,"class":"tick","text-anchor":"middle"},pct(-g,0)));}
+  svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:T+rows.length*rowH,"class":"ax"}));
+  rows.forEach((r,i)=>{const y=T+i*rowH;
+    svg.appendChild(el("text",{x:L-8,y:y+17,"class":"tick","text-anchor":"end"},r[0]));
+    svg.appendChild(el("rect",{x:L,y:y+4,width:X(r[3])-L,height:18,"class":"bar-out"}));
+    svg.appendChild(el("rect",{x:L,y:y+8,width:X(r[4])-L,height:10,"class":"bar"}));
+    const t=pct(r[3],0)+" to "+pct(r[4],0);
+    if(r[0]==="QQQ") svg.appendChild(el("text",{x:X(r[3])+8,y:y+17,"class":"annot"},t));
+    else svg.appendChild(el("text",{x:Math.max(X(r[3]),X(r[4]))+8,y:y+17,"class":"tick"},t));});
+  svg.appendChild(el("text",{x:L+pw,y:T+rows.length*rowH+36,"class":"axlab","text-anchor":"end"},"worst drawdown, 2000 to "+lastY+" (dashed: held, solid: with filter)"));
+  const n=rows.length,dd=rows.filter(r=>r[4]>r[3]).length,cg=rows.filter(r=>r[2]>r[1]).length;
+  $("insnote").textContent="The filter cut the worst drawdown for "+dd+" of "+n+" ETFs, but raised the yearly return for only "+cg+" of them: "+rows.filter(r=>r[2]>r[1]).map(r=>r[0]).join(", ")+". Those are the markets with the deepest, slowest crashes (tech in 2000, banks in 2008). Elsewhere you paid for the insurance with lower returns, through whipsaws: selling after a drop and buying back higher.";
+})();
+
+/* ---------- plate 4: leverage ---------- */
+table("levtab",["Rule","1993 to 2026, a year","Worst drawdown","2000 to 2012, a year","Worst drawdown","2013 to 2026, a year","Worst drawdown"],
+  D.lev.map(r=>[r[0].replace("200d 3% band","200 day filter, 3% band").replace("200d daily","200 day filter").replace("10m SMA","10 month filter").replace(", else IEF",""),pct(r[1]),pct(r[2],0),pct(r[3]),pct(r[4],0),pct(r[5]),pct(r[6],0)]),
+  {hl:r=>r[0].startsWith("2x QQQ 200 day filter, 3%")});
+
+/* ---------- plate 5: plans ---------- */
+table("plantab",["Plan","Median IRR","Worst IRR","Beat buying SPY monthly","Median worst drop","From Jan 2000: value","From Jan 2000: IRR"],
+  D.plans.map(r=>[r[0],pct(r[1]),pct(r[2]),pct(r[3],0)+" of start years",pct(r[4],0),money(r[5]),pct(r[6])]),
+  {caption:"10 year plans, 17 start years; last two columns: one plan from January 2000 to "+asofTxt+", $162k deposited",hl:r=>r[0].startsWith("New money to QQQ")});
+{const p=D.plans,f=k=>p.find(r=>r[0].startsWith(k));
+ $("plannote").textContent="Buying QQQ every month beat every rule. The plan that sends new money into QQQ only while it is above its 10 month average, and into IEF otherwise, beat buying SPY in "+pct(f("New money to QQQ")[3],0)+" of start years with a smaller worst drop. Putting new money into the strongest of the basket of 8, the setup from the story, beat buying SPY in only "+pct(f("New money to strongest of the basket")[3],0)+" of start years. Buying the weakest ETF (buying the dip) did worse still.";}
+
+/* ---------- plate 6: luck ---------- */
+(function(){
+  const rows=D.timing.slice().sort((a,b)=>b[2]-a[2]);
+  const svg=$("luckchart");const W=640,L=170,R=120,T=10,rowH=38,H=T+rows.length*rowH+34,pw=W-L-R;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const xmax=Math.ceil(Math.max(...rows.map(r=>r[3]))*50)/50+0.01,X=v=>L+v/xmax*pw;
+  for(let g=0;g<=xmax+1e-9;g+=0.04){svg.appendChild(el("line",{x1:X(g),x2:X(g),y1:T,y2:T+rows.length*rowH,"class":"gl"}));
+    svg.appendChild(el("text",{x:X(g),y:T+rows.length*rowH+16,"class":"tick","text-anchor":"middle"},pct(g,0)));}
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:T+rows.length*rowH,y2:T+rows.length*rowH,"class":"ax"}));
+  let widest=rows[0];rows.forEach(r=>{if(r[3]-r[1]>widest[3]-widest[1])widest=r;});
+  rows.forEach((r,i)=>{const y=T+i*rowH+18;
+    svg.appendChild(el("text",{x:L-10,y:y+4,"class":"tick","text-anchor":"end"},nice(r[0])));
+    svg.appendChild(el("line",{x1:X(r[1]),x2:X(r[3]),y1:y,y2:y,"class":"range"}));
+    svg.appendChild(el("circle",{cx:X(r[2]),cy:y,r:4.5,"class":"med"}));
+    const t=pct(r[1])+" to "+pct(r[3]);
+    svg.appendChild(el("text",{x:X(r[3])+8,y:y+4,"class":r===widest?"annot":"tick"},t));});
+  svg.appendChild(el("text",{x:L+pw,y:T+rows.length*rowH+32,"class":"axlab","text-anchor":"end"},"yearly return, Aug 2001 to "+lastY));
+  const h=D.timing.find(r=>r[0].startsWith("HAA"));
+  $("lucknote").textContent="Nothing about "+nice(widest[0])+" changes between its best and worst rebalance day, yet its yearly return ranges from "+pct(widest[1])+" to "+pct(widest[3])+". HAA's worst drawdown ranges from "+pct(h[5],0)+" to "+pct(h[4],0)+". A single backtest line hides this. Splitting the money over two or three rebalance dates, or over several rules, averages the luck away.";
+})();
+table("costtab",["Cost per trade"].concat(D.costs.cols.map(nice)),
+  D.costs.bps.map((b,i)=>[(b/100).toFixed(2)+"%"].concat(D.costs.rows[i].map(x=>pct(x)))),{caption:"Yearly return, Aug 2001 to "+lastY+", by one way cost per trade"});
+
+/* ---------- plate 7: shortlist ---------- */
+const nm=s=>s.replace("Core/satellite: ","").replace("Three way: ","").replace(", else IEF","").replace("Control: ","Control, ");
+table("shorttab",["Rule","Aug 2001 to "+lastY,"Worst drawdown","Sharpe","2001 to 2012","2013 to "+lastY,"Range over rebalance days, full period"],
+  D.short.map(r=>[nm(r[0]),pct(r[1]),pct(r[4],0),num(r[5]),pct(r[6]),pct(r[11]),pct(r[2])+" to "+pct(r[3])]),
+  {caption:"Median over 16 rebalance days; worst drawdown is the worst of the 16",hl:r=>r[0].startsWith("50 QQQ")||r[0].startsWith("QQQ 10m")});
+table("rolltab",["Rule","Worst 5 years, a year","Median 5 years, a year","Beat SPY","Beat QQQ"],
+  D.rolling.map(r=>[nm(r[0]),pct(r[1]),pct(r[2]),pct(r[3],0),pct(r[4],0)]),{caption:"Every rolling 5 year window from 2001 to "+lastY});
+table("yeartab",["Year"].concat(D.years.cols.map(nm)),D.years.rows.map(r=>[String(r[0])+(r[0]===2001?" (Aug to Dec)":"")+(String(r[0])===lastY?" (to "+asofTxt.replace(" "+lastY,"")+")":"")].concat(r.slice(1).map(x=>pct(x)))));
+
+/* ---------- plate 8, 9 ---------- */
+{const g=D.signals,dt=s=>{const [y,m,d]=s.split("-");return (+d)+" "+MON[+m-1]+" "+y;};
+ table("sigtab",["Rule","Official signal, "+dt(g.complete)+" close","If the month ended "+dt(g.last)],g.rows.map(r=>[nice(r[0]),r[1],r[2]]),
+   {caption:"Holdings each rule asks for"});
+ const kv=o=>Object.entries(o).map(([k,v])=>k+" "+pct(v)).join(", ");
+ $("sigctx").innerHTML=[["QQQ against its 10 month average, "+dt(g.complete),pct(g.qqq_sma10)],["QQQ against its 200 day average, "+dt(g.last),pct(g.qqq_sma200)],
+   ["SPY this year to "+dt(g.last)+", and from its high",pct(g.ytd.SPY[1])+" and "+pct(g.ytd.SPY[2])],["QQQ this year to "+dt(g.last)+", and from its high",pct(g.ytd.QQQ[1])+" and "+pct(g.ytd.QQQ[2])],
+   ["Accelerating dual momentum scores (1+3+6 months)",kv(g.adm)]]
+   .map(r=>`<div class="derived-row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("");}
+table("eurtab",["Rule","In USD, a year","In EUR, a year","Worst drawdown, USD","Worst drawdown, EUR"],
+  D.eur.map(r=>[nm(r[0]).replace("50 QQQ + 50 HAA","50% QQQ + 50% HAA"),pct(r[1]),pct(r[2]),pct(r[3],0),pct(r[4],0)]),{caption:"Aug 2001 to "+lastY+", unhedged"});
+
+const sh=D.short.find(r=>r[0].startsWith("Core")),spy=D.short.find(r=>r[0].startsWith("SPY"));
+$("f3").textContent=pct(sh[4],0);
+$("f3l").textContent="worst drawdown of 50% QQQ plus 50% HAA since August 2001 (worst of 16 rebalance days), against "+pct(spy[4],0)+" for SPY, while returning "+pct(sh[1])+" a year against "+pct(spy[1])+".";
+}
+</script>
+</body>
+</html>
