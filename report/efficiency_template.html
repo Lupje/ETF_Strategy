@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same risk, more return? ETF risk efficiency backtests</title>
+<meta name="claude:search" content="A research report testing whether ETF portfolios with lower risk, such as stock, bond and gold mixes, risk parity, volatility targeting and return stacking, compound faster than the S&amp;P 500 or Nasdaq 100, and what modest leverage adds. It covers volatility drag, a frontier scatter of 891 fixed mixes, an interactive growth and drawdown chart, crash and 1980s stress tests, savings plans and a euro view. It looks like technical drafting paper with blue plots and one red marker. Also called a risk parity backtest, leveraged portfolio study or efficient frontier analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#E6E8E1; --panel:#DBDFD3;
+  --ink:#16211C; --ink-soft:#4A574F;
+  --rule:#C0C6B8; --rule-fine:#CDD2C5;
+  --plot:#1F4A6B; --plot-soft:#6F93AC;
+  --signal:#B8442B; --signal-soft:#D9A08F;
+  --max-line:66ch;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(to right,var(--rule-fine) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--rule-fine) 1px,transparent 1px);
+  background-size:28px 28px;opacity:.5}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px 120px}
+h1,h2,h3,.ui,button,nav{font-family:Archivo,"Helvetica Neue",sans-serif;font-feature-settings:"tnum" 1}
+h1{font-size:clamp(34px,6.2vw,62px);font-weight:700;line-height:1.02;letter-spacing:-.028em;margin:0 0 18px;max-width:15ch}
+h2{font-size:clamp(23px,3.2vw,31px);font-weight:600;letter-spacing:-.02em;line-height:1.14;margin:0 0 14px;max-width:22ch}
+h3{font-size:16px;font-weight:600;letter-spacing:-.005em;margin:0 0 8px}
+p{max-width:var(--max-line);margin:0 0 17px}
+.lede{font-size:20px;line-height:1.55;max-width:60ch;color:var(--ink-soft)}
+strong{font-weight:600}
+code{font-family:Archivo,monospace;font-weight:500;background:var(--panel);padding:1px 6px;border-radius:2px;font-size:.94em;font-feature-settings:"tnum" 1}
+a{color:var(--plot)}
+header{padding:76px 0 40px;border-bottom:2px solid var(--ink)}
+.stamp{font-family:Archivo,sans-serif;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:28px}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--rule);font-size:13px;font-weight:500;white-space:nowrap;background:var(--paper)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none}
+nav.scroll a:hover{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+@media(max-width:760px){.figs{grid-template-columns:1fr}}
+.fig{border-top:1.5px solid var(--ink);padding-top:12px}
+.fig b{display:block;font-family:Archivo,sans-serif;font-size:clamp(32px,5vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.05;font-feature-settings:"tnum" 1}
+.fig span{font-family:Archivo,sans-serif;font-size:13.5px;color:var(--ink-soft);line-height:1.4;display:block;margin-top:6px}
+.plate{padding:64px 0;border-bottom:1px solid var(--rule)}
+.plate-head{display:flex;gap:18px;align-items:baseline;margin-bottom:26px}
+.plate-num{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;color:var(--signal);border:1.5px solid var(--signal);border-radius:50%;width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;margin-top:4px}
+.rig{display:grid;grid-template-columns:270px minmax(0,1fr);border:1.5px solid var(--ink);background:var(--paper);margin:28px 0}
+.rig-controls{padding:22px;border-right:1.5px solid var(--ink);background:var(--panel)}
+.rig-view{padding:18px 20px 12px;min-width:0}
+.rig-full{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.rig{grid-template-columns:minmax(0,1fr)}.rig-controls{border-right:none;border-bottom:1.5px solid var(--ink)}}
+.ctl-label{font-family:Archivo,sans-serif;font-size:13px;font-weight:500;margin:0 0 8px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+.presets button{font-size:13px;font-weight:500;background:transparent;border:1px solid var(--ink);color:var(--ink);padding:8px 10px;min-height:40px;cursor:pointer;border-radius:2px;text-align:left}
+.presets button:hover,.presets button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.presets button:focus-visible{outline:2px solid var(--plot);outline-offset:2px}
+.stackbtn{flex-direction:column}.stackbtn button{width:100%}
+.readout{display:flex;align-items:baseline;gap:12px;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.readout-num{font-family:Archivo,sans-serif;font-size:clamp(38px,7vw,58px);font-weight:700;letter-spacing:-.035em;line-height:1;font-feature-settings:"tnum" 1}
+.readout-label{font-family:Archivo,sans-serif;font-size:13px;color:var(--ink-soft);max-width:34ch;line-height:1.35}
+.derived{border-top:1px solid var(--rule);margin-top:4px;padding-top:14px;font-family:Archivo,sans-serif;font-size:13px}
+.derived-row{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}
+.derived-row span:last-child{font-weight:600;font-feature-settings:"tnum" 1;text-align:right}
+.ruledesc{font-size:15px;color:var(--ink-soft);margin:10px 0 4px;max-width:70ch}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{stroke:var(--ink);stroke-width:1.2}
+.gl{stroke:var(--rule);stroke-width:.8}
+.tick{font-family:Archivo,sans-serif;font-size:11px;fill:var(--ink-soft);font-feature-settings:"tnum" 1}
+.axlab{font-family:Archivo,sans-serif;font-size:11.5px;font-weight:500;fill:var(--ink-soft)}
+.curve{fill:none;stroke:var(--plot);stroke-width:2.4;stroke-linejoin:round}
+.curve-soft{fill:none;stroke:var(--plot-soft);stroke-width:1.6;stroke-linejoin:round}
+.area{fill:var(--plot);opacity:.16}
+.marker-line{stroke:var(--signal);stroke-width:1;stroke-dasharray:3 3}
+.marker-dot{fill:var(--signal);stroke:var(--ink);stroke-width:1.4}
+.annot{font-family:Archivo,sans-serif;font-size:12px;font-weight:600;fill:var(--signal);font-feature-settings:"tnum" 1}
+.ink-label{font-family:Archivo,sans-serif;font-size:12px;font-weight:600;fill:var(--ink);font-feature-settings:"tnum" 1}
+.thresh{stroke:var(--signal-soft);stroke-width:1.2;stroke-dasharray:5 3}
+.dot{fill:var(--plot-soft);opacity:.5}
+.bar{fill:var(--plot)}
+.bar-out{fill:none;stroke:var(--plot-soft);stroke-width:1;stroke-dasharray:2 2}
+.range{stroke:var(--plot);stroke-width:3;stroke-linecap:round}
+.med{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.note{border-left:2px solid var(--signal);padding:2px 0 2px 18px;margin:26px 0;max-width:var(--max-line);font-size:16.5px}
+.note p:last-child{margin-bottom:0}
+.eq{font-family:Archivo,sans-serif;font-size:clamp(16px,2.4vw,21px);font-weight:500;padding:18px 22px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin:26px 0;letter-spacing:-.01em;font-feature-settings:"tnum" 1}
+.eq em{font-style:normal;color:var(--signal);font-weight:600}
+.eq div+div{margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:18px 0 24px;font-family:Archivo,sans-serif;font-size:14px;font-feature-settings:"tnum" 1}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--ink);padding:8px 12px 8px 0;vertical-align:bottom;line-height:1.25}
+td{padding:7px 12px 7px 0;border-bottom:1px solid var(--rule-fine);vertical-align:top}
+td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
+td:first-child{min-width:11em}
+tr.hl td{font-weight:600}
+caption{caption-side:top;text-align:left;font-family:Archivo,sans-serif;font-size:13px;color:var(--ink-soft);padding-bottom:6px}
+.cap{font-family:Archivo,sans-serif;font-size:13px;color:var(--ink-soft);margin:-8px 0 18px;max-width:80ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+pre.sig{font-family:Archivo,sans-serif;font-size:13.5px;line-height:1.55;background:var(--panel);border:1.5px solid var(--ink);padding:16px 18px;white-space:pre-wrap;font-feature-settings:"tnum" 1;margin:20px 0}
+.limits{max-width:var(--max-line)}
+.limits div{padding:15px 0;border-bottom:1px solid var(--rule-fine)}
+.limits div:last-child{border-bottom:none}
+.limits p{font-size:16px;margin:0;color:var(--ink-soft)}
+footer{padding-top:44px;border-top:2px solid var(--ink);margin-top:20px;color:var(--ink-soft);font-size:14.5px}
+footer p{max-width:var(--max-line)}
+@media(max-width:600px){table{font-size:12.5px}td,th{padding-right:8px}}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){.curve,.marker-dot{transition:d .12s linear,cx .12s linear,cy .12s linear}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="stamp" id="stamp">Risk efficiency research on EODHD end of day data</div>
+  <h1>Less risk compounds faster, while borrowing is cheap</h1>
+  <p class="lede">Your idea, tested: a mix that earns the market's return with smaller swings compounds faster, and a little borrowing can then lift it above the market at the same risk. From 1993 to 2026 that worked. From 1980 to 1992, a period no choice here was based on, it failed: borrowing cost around 10% a year and gold fell by more than half.</p>
+  <div class="figs">
+    <div class="fig"><b id="f1">2.6 pts</b><span id="f1l"></span></div>
+    <div class="fig"><b id="f2">13.9%</b><span id="f2l"></span></div>
+    <div class="fig"><b id="f3">8.9%</b><span id="f3l"></span></div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#drag">Swings and compounding</a><a href="#frontier">Mixes</a><a href="#explore">Explore</a><a href="#breaks">Where it breaks</a><a href="#stress">Stress tests</a><a href="#nl">From the Netherlands</a><a href="#limits">Limits</a>
+</nav>
+
+<section class="plate" id="drag">
+  <div class="plate-head"><div class="plate-num">1</div><h2>Swings eat compounding</h2></div>
+  <p>The return you actually compound is lower than the average yearly return, and the gap grows with the square of the volatility (how much the value swings). Lose 50% and then gain 50%: the average is 0%, but you are left with 75% of your money. So of two portfolios with the same average return, the calmer one ends up richer. Leverage works the other way: it multiplies the average, but it multiplies the drag by the square of the leverage.</p>
+  <div class="eq">
+    <div>Compounded return ≈ <em>average yearly return</em> − ½ × volatility²</div>
+    <div id="eqq"></div>
+  </div>
+  <div class="rig rig-full"><div class="rig-view">
+    <svg id="dragchart" viewBox="0 0 640 460" role="img" aria-label="Average yearly return against compounded return for 13 assets, 1993 to 2026"></svg>
+  </div></div>
+  <h3>Rebalancing turns swings into a small bonus</h3>
+  <div class="scroll"><table id="rbtab"></table></div>
+  <div class="note"><p>Rebalancing every month between assets that do not move together sells a little of what rose and buys what fell. That added about one point a year over the weighted return of the parts. Never rebalancing did better still on return here, but only because the weights drifted into QQQ, the big winner. The risk drifted with them, until the portfolio was mostly one asset.</p></div>
+</section>
+
+<section class="plate" id="frontier">
+  <div class="plate-head"><div class="plate-num">2</div><h2>Mixes beat stocks on risk, the best backtests did not survive</h2></div>
+  <p>Each dot is a fixed mix rebalanced every month: SPY or QQQ, IEF or TLT, gold and commodities in 10% steps, 891 mixes. Rings are 42 risk parity variants (weights set by inverse volatility, with and without a trend filter). Across: volatility. Up: yearly return. The dashed line runs from the cash rate through SPY. Points above it earned more per unit of risk than the S&amp;P 500, so in principle they could be levered up to SPY's risk and beat it.</p>
+  <div class="rig">
+    <div class="rig-controls">
+      <p class="ctl-label">Period</p>
+      <div class="presets stackbtn" id="fperbtns"></div>
+      <div class="derived" id="fderived"></div>
+    </div>
+    <div class="rig-view">
+      <svg id="fscatter" viewBox="0 0 640 420" role="img" aria-label="Volatility against yearly return for 891 fixed mixes and 42 risk parity variants, with SPY, QQQ and 60/40 marked"></svg>
+    </div>
+  </div>
+  <div class="scroll"><table id="famtab"></table></div>
+  <div class="note"><p id="famnote"></p></div>
+</section>
+
+<section class="plate" id="explore">
+  <div class="plate-head"><div class="plate-num">3</div><h2>Borrow to bring it back to market risk</h2></div>
+  <p>Ten candidates that came out of the screens above. I chose them after seeing those results, so treat them as illustrations, not clean out of sample results. Loans cost the 3 month Treasury bill rate plus 1.5% a year. Leveraged ETFs are modelled as daily reset funds with a 0.95% fee. Trades cost 0.10%. Rebalancing happens on the first trading day of each month.</p>
+  <div class="rig">
+    <div class="rig-controls">
+      <p class="ctl-label">Portfolio</p>
+      <div class="presets stackbtn" id="rulebtns"></div>
+      <p class="ctl-label">Period</p>
+      <div class="presets" id="perbtns"></div>
+      <p class="ctl-label">Compare with</p>
+      <div class="presets" id="cmpbtns"></div>
+    </div>
+    <div class="rig-view">
+      <div class="readout"><div class="readout-num" id="ro">0%</div><div class="readout-label" id="rol">a year, compounded</div></div>
+      <div class="derived" id="derived"></div>
+      <svg id="growth" viewBox="0 0 640 300" role="img" aria-label="Growth of one unit invested in the chosen portfolio and the comparison, log scale"></svg>
+      <svg id="dd" viewBox="0 0 640 170" role="img" aria-label="Drawdown from the previous peak for the chosen portfolio and the comparison"></svg>
+      <p class="ruledesc" id="desc"></p>
+    </div>
+  </div>
+  <div class="eq">
+    <div>Risk parity weight of asset i = ( 1 ÷ σ<sub>i</sub> ) ÷ Σ<sub>j</sub> ( 1 ÷ σ<sub>j</sub> ), with σ the volatility of the last 63 trading days</div>
+    <div>Return at leverage L = L × mix return − ( L − 1 ) × ( <em>cash rate + 1.5%</em> )</div>
+  </div>
+  <div class="note"><p id="expnote"></p></div>
+</section>
+
+<section class="plate" id="breaks">
+  <div class="plate-head"><div class="plate-num">4</div><h2>Where it breaks: 2022 and the 1980s</h2></div>
+  <p>Two tests matter more than any average. Did the diversifier help when stocks actually fell? And does the idea survive an era that played no part in any choice above?</p>
+  <div class="scroll"><table id="crashtab"></table></div>
+  <h3>The unseen era: 1980 to 1992</h3>
+  <p>The same construction rules on data from before the main window. SPY stands in for stocks (QQQ did not exist yet), a long term bond fund (Vanguard VWESX) stands in for long Treasuries, and spot gold for gold.</p>
+  <div class="rig rig-full"><div class="rig-view">
+    <svg id="unseenchart" viewBox="0 0 640 300" role="img" aria-label="Yearly return from April 1980 to December 1992 for eight portfolios, with SPY marked"></svg>
+  </div></div>
+  <div class="scroll"><table id="unseentab"></table></div>
+  <div class="note"><p id="breaknote"></p></div>
+</section>
+
+<section class="plate" id="stress">
+  <div class="plate-head"><div class="plate-num">5</div><h2>Stress tests</h2></div>
+  <p>The same candidates run 16 times, with the rebalance day moved 0 to 15 trading days before the month end. They are also run with different loan and fund costs, and through every rolling 5 and 10 year window.</p>
+  <div class="scroll"><table id="headtab"></table></div>
+  <div class="scroll"><table id="senstab"></table></div>
+  <div class="scroll"><table id="rolltab"></table></div>
+  <div class="scroll"><table id="savtab"></table></div>
+  <details><summary class="ui" style="cursor:pointer;font-size:14px;font-weight:500">Calendar year returns</summary>
+    <div class="scroll"><table id="yeartab"></table></div>
+  </details>
+  <div class="note"><p id="stressnote"></p></div>
+</section>
+
+<section class="plate" id="nl">
+  <div class="plate-head"><div class="plate-num">6</div><h2>Running it from the Netherlands</h2></div>
+  <p>There are two ways to hold more than your own money. A margin loan at a broker charges a benchmark rate plus a spread, and the broker can sell your positions if the account falls far enough. Leveraged ETFs and ETPs listed in Europe (for example 2x on the Nasdaq 100, 2x or 3x on US Treasuries, 2x on gold) build the loan in and reset it every day. You cannot lose more than you put in, but they cost more, and choppy markets erode them. EU rules require a key information document, so you would use UCITS funds and European listed products rather than the US tickers. Expect your broker to test whether you understand leveraged products before allowing them.</p>
+  <div class="scroll"><table id="eurtab"></table></div>
+  <div class="derived" id="nowctx" style="max-width:720px"></div>
+  <div class="note"><p id="nlnote"></p></div>
+</section>
+
+<section class="plate" id="limits">
+  <div class="plate-head"><div class="plate-num">7</div><h2>What this cannot tell you</h2></div>
+  <div class="limits">
+    <div><h3>Two tailwinds that cannot repeat the same way</h3><p id="lim1"></p></div>
+    <div><h3>Leverage costs the cash rate</h3><p>Borrowing only pays when the mix earns more than the loan. From 2009 to 2021 money was nearly free. In the 1980s it cost around 10% a year, and the levered versions lost to plain stocks. A higher rate world makes every levered result on this page worse.</p></div>
+    <div><h3>Chosen after looking</h3><p>The pre registered rule, picking the best Sharpe ratio in 1993 to 2009, chose bond heavy mixes that failed after 2010. The candidates in plates 3 to 5 were picked by me after seeing everything, so their numbers flatter them. The 1980 to 1992 test is the only part that was not.</p></div>
+    <div><h3>Proxy history</h3><p>Before each ETF existed, its returns come from a mutual fund or index tracking the same market. Spot gold has a fee subtracted. The trend sleeve shorts ETFs and is credited the full cash rate on short proceeds, which is generous, and a managed futures fund would also charge about 1% a year.</p></div>
+    <div><h3>Behaviour</h3><p id="lim5"></p></div>
+    <div><h3>No forecast</h3><p>A backtest says how rules would have behaved on one history. Whether stocks and bonds hedge each other again, and what borrowing will cost, decides most of the answer, and nobody knows either.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p id="foot">An educational backtest, not investment advice.</p>
+  <p>Part two of the ETF study. Code and every number on this page: the <code>ETF_Strategy</code> repository, scripts <code>research/13</code> to <code>16</code>, outputs in <code>results/</code>.</p>
+</footer>
+</div>
+
+<script>
+{
+"use strict";
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e;};
+const clear=s=>{while(s.firstChild)s.removeChild(s.firstChild);};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=(x,d=1)=>x===null?"n/a":(x<0?"−":"")+Math.abs(x*100).toFixed(d)+"%";
+const num=(x,d=2)=>(x<0?"−":"")+Math.abs(x).toFixed(d);
+const money=x=>"$"+Math.round(x/1000).toLocaleString("en-US")+"k";
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const dt=s=>{const [y,m,d]=s.split("-");return (+d)+" "+MONL[+m-1]+" "+y;};
+const asofTxt=dt(D.asof),lastY=D.asof.slice(0,4);
+$("stamp").textContent="Risk efficiency research on EODHD end of day data through "+asofTxt;
+$("foot").textContent="An educational backtest, not investment advice. Data from EODHD end of day prices with dividends and splits, as of "+asofTxt+". Returns are in US dollars unless stated.";
+function table(id,head,rows,opts={}){
+  let h=(opts.caption?`<caption>${esc(opts.caption)}</caption>`:"")+"<thead><tr>"+head.map(c=>`<th>${esc(c)}</th>`).join("")+"</tr></thead><tbody>";
+  h+=rows.map(r=>`<tr${opts.hl&&opts.hl(r)?' class="hl"':""}>`+r.map(c=>`<td>${esc(c)}</td>`).join("")+"</tr>").join("");
+  $(id).innerHTML=h+"</tbody>";
+}
+const row=(k,v)=>`<div class="derived-row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`;
+const H=Object.fromEntries(D.headline.map(r=>[r[0],r]));
+const PER={FULL:"1993 to "+lastY,IS:"1993 to 2009",OOS:"2010 to "+lastY};
+
+/* ---------- plate 1: drag ---------- */
+(function(){
+  const rows=D.drag;
+  const q=rows.find(r=>r[0]==="QQQ"),q3=rows.find(r=>r[0]==="3x QQQ");
+  $("eqq").textContent="QQQ, 1993 to "+lastY+": "+pct(q[1])+" average, "+pct(q[3])+" volatility, "+pct(q[2])+" compounded";
+  $("f1").textContent=num((q[1]-q[2])*100,1)+" pts";
+  $("f1l").textContent="of QQQ's "+pct(q[1])+" average yearly return were lost to its swings: it compounded at "+pct(q[2])+". For 3x QQQ the gap was "+num((q3[1]-q3[2])*100,0)+" points.";
+  const svg=$("dragchart");const W=640,L=64,R=150,T=10,rowH=32,H2=T+rows.length*rowH+46,pw=W-L-R;svg.setAttribute("viewBox",`0 0 ${W} ${H2}`);
+  const xmax=Math.ceil(Math.max(...rows.map(r=>r[1]))*10)/10,X=v=>L+v/xmax*pw;
+  for(let g=0;g<=xmax+1e-9;g+=0.1){svg.appendChild(el("line",{x1:X(g),x2:X(g),y1:T,y2:T+rows.length*rowH,"class":"gl"}));
+    svg.appendChild(el("text",{x:X(g),y:T+rows.length*rowH+16,"class":"tick","text-anchor":"middle"},pct(g,0)));}
+  svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:T+rows.length*rowH,"class":"ax"}));
+  rows.forEach((r,i)=>{const y=T+i*rowH;
+    svg.appendChild(el("text",{x:L-8,y:y+19,"class":"tick","text-anchor":"end"},r[0]));
+    svg.appendChild(el("rect",{x:L,y:y+5,width:Math.max(0,X(r[1])-L),height:20,"class":"bar-out"}));
+    svg.appendChild(el("rect",{x:L,y:y+10,width:Math.max(0,X(r[2])-L),height:10,"class":"bar"}));
+    const t=pct(r[1])+" average, "+pct(r[2])+" compounded";
+    svg.appendChild(el("text",{x:X(Math.max(r[1],r[2]))+8,y:y+19,"class":r===q3?"annot":"tick"},t));});
+  svg.appendChild(el("text",{x:L+pw+R-4,y:T+rows.length*rowH+36,"class":"axlab","text-anchor":"end"},"1993 to "+lastY+" (dashed: average yearly return, solid: compounded)"));
+})();
+table("rbtab",["Mix","Compounded, rebalanced monthly","Weighted return of the parts","Bonus","Never rebalanced","Volatility","Worst drawdown"],
+  D.rb.map(r=>[r[0],pct(r[1]),pct(r[2]),"+"+num(r[3]*100,1)+" pts",pct(r[4]),pct(r[5]),pct(r[6],0)]),{caption:"1993 to "+lastY+", yearly"});
+
+/* ---------- plate 2: frontier ---------- */
+const FS={per:"FULL"};
+function drawFrontier(){
+  const s=D.scatter[FS.per],svg=$("fscatter");clear(svg);
+  const W=640,Hh=420,L=50,R=20,T=14,B=46,pw=W-L-R,ph=Hh-T-B;
+  const pts=s.mix.concat(s.rp,Object.values(s.bench));
+  const x1=Math.ceil(Math.max(...pts.map(p=>p[0]))*20)/20+0.02,y0=Math.min(0,Math.floor(Math.min(...pts.map(p=>p[1]))*50)/50),y1=Math.ceil(Math.max(...pts.map(p=>p[1]))*50)/50+0.01;
+  const X=v=>L+v/x1*pw,Y=v=>T+ph-(v-y0)/(y1-y0)*ph;
+  for(let g=y0;g<=y1+1e-9;g+=0.02){svg.appendChild(el("line",{x1:L,x2:L+pw,y1:Y(g),y2:Y(g),"class":"gl"}));
+    svg.appendChild(el("text",{x:L-8,y:Y(g)+4,"class":"tick","text-anchor":"end"},pct(g,0)));}
+  for(let g=0;g<=x1+1e-9;g+=0.05){const x=X(g);svg.appendChild(el("line",{x1:x,x2:x,y1:T+ph,y2:T+ph+5,"class":"ax"}));
+    svg.appendChild(el("text",{x:x,y:T+ph+18,"class":"tick","text-anchor":"middle"},pct(g,0)));}
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:T+ph,y2:T+ph,"class":"ax"}));
+  svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:T+ph,"class":"ax"}));
+  svg.appendChild(el("text",{x:L+pw,y:T+ph+38,"class":"axlab","text-anchor":"end"},"volatility, a year"));
+  svg.appendChild(el("text",{x:L+6,y:T+12,"class":"axlab"},"compounded return, a year, "+PER[FS.per]));
+  const sp=s.bench.SPY,slope=(sp[1]-s.cash)/sp[0],xe=x1,ye=s.cash+slope*xe;
+  const clipY=Math.min(Math.max(ye,y0),y1),clipX=(clipY-s.cash)/slope;
+  svg.appendChild(el("line",{x1:X(0),y1:Y(s.cash),x2:X(Math.min(xe,clipX)),y2:Y(clipY),"class":"thresh"}));
+  const g=el("g",{});s.mix.forEach(p=>g.appendChild(el("circle",{cx:X(p[0]).toFixed(1),cy:Y(p[1]).toFixed(1),r:2,"class":"dot"})));svg.appendChild(g);
+  const g2=el("g",{});s.rp.forEach(p=>g2.appendChild(el("circle",{cx:X(p[0]).toFixed(1),cy:Y(p[1]).toFixed(1),r:3.2,fill:"none",stroke:"var(--plot)","stroke-width":1.1})));svg.appendChild(g2);
+  for(const [n,p] of Object.entries(s.bench)){const lab=n==="60/40 SPY/IEF"?"60/40":n;
+    svg.appendChild(el("rect",{x:X(p[0])-3.5,y:Y(p[1])-3.5,width:7,height:7,fill:"var(--ink)"}));
+    svg.appendChild(el("text",{x:X(p[0])+7,y:Y(p[1])+(n==="SPY"?14:-6),"class":"ink-label halo"},lab));}
+  const h=s.hl;svg.appendChild(el("circle",{cx:X(h[0]),cy:Y(h[1]),r:5.5,"class":"marker-dot"}));
+  svg.appendChild(el("text",{x:X(h[0])-9,y:Y(h[1])-10,"class":"annot halo","text-anchor":"end"},"risk parity QQQ, TLT, gold"));
+  const above=s.mix.filter(p=>p[1]>s.cash+slope*p[0]).length;
+  $("fderived").innerHTML=[["Return and volatility, a year",""],["Cash",pct(s.cash)],["SPY",pct(sp[1])+", "+pct(sp[0],0)],["QQQ",pct(s.bench.QQQ[1])+", "+pct(s.bench.QQQ[0],0)],
+    ["Risk parity",pct(h[1])+", "+pct(h[0],0)],["Mixes above the SPY line",above+" of "+s.mix.length]].map(r=>row(r[0],r[1])).join("");
+  $("fperbtns").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===FS.per));
+}
+$("fperbtns").innerHTML=Object.entries(PER).map(([k,n])=>`<button type="button" data-v="${k}">${esc(n)}</button>`).join("");
+$("fperbtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;FS.per=b.dataset.v;drawFrontier();});
+drawFrontier();
+{const F=D.fam,lab=["Fixed mixes","Risk parity","Volatility targeting"],M=[["Variants",r=>String(r[1])],["Sharpe above SPY, 1993 to 2009",r=>pct(r[2],0)],["Sharpe above SPY, 2010 to "+lastY,r=>pct(r[3],0)],
+   ["Return above SPY, 2010 to "+lastY,r=>pct(r[4],0)],["Smaller drawdown than SPY, 2010 to "+lastY,r=>pct(r[5],0)],["Rank correlation of Sharpe, first half to second",r=>num(r[6])],["Rank correlation of drawdown, first half to second",r=>num(r[7])]];
+ table("famtab",["Share of variants"].concat(lab),M.map(([n,f])=>[n].concat(F.map(f))),{caption:"Sharpe ratio is return above cash per unit of volatility. A rank correlation near 1 means the ranking carried over, near 0 or below means it did not"});}
+{const d=D.famD,b=D.bench;
+ $("famnote").textContent="Diversified mixes beat SPY on return per unit of risk almost always from 1993 to 2009, and much less often from 2010 to "+lastY+", when US stocks had an unusually smooth run. Few beat SPY on plain return, which is expected without leverage. The trap is the next step. The best Sharpe ratio in 1993 to 2009 belonged to "+d.name.replace(/(\d+) /g,"$1% ").replace(/ \/ /g,", ")+": essentially a bond portfolio. Levered "+num(d.L,0)+"x (the cap I allowed) toward SPY's volatility, it made "+pct(d.cagr_is)+" a year in 1993 to 2009 and only "+pct(d.cagr_oos)+" from 2010, with a "+pct(d.dd_oos,0)+" drawdown, against SPY's "+pct(d.spy_oos)+" and "+pct(d.spy_dd_oos,0)+". Leverage multiplies whatever the backtest happened to love, and here that was a 30 year bond bull market that ended in 2022. Volatility targeting (holding less when recent swings are large) cut drawdowns for most portfolios, but lowered the Sharpe ratio after 2010 in most variants.";}
+
+/* ---------- plate 3: explorer ---------- */
+const SR=D.series,dates=SR.dates,rules=SR.rules,byKey=Object.fromEntries(rules.map(r=>[r.key,r]));
+const cut=dates.findIndex(d=>d.startsWith("2009-12"));
+const periods=[{k:"FULL",n:PER.FULL,a:0,b:dates.length-1},{k:"IS",n:PER.IS,a:0,b:cut},{k:"OOS",n:PER.OOS,a:cut,b:dates.length-1}];
+const yrsOf=p=>(Date.parse(dates[p.b])-Date.parse(dates[p.a]))/(365.25*864e5);
+const S={rule:"rp2",per:"FULL",cmp:"qqq"};
+function btns(id,items,key){
+  $(id).innerHTML=items.map(i=>`<button type="button" data-v="${esc(i.k)}">${esc(i.n)}</button>`).join("");
+  $(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[key]=b.dataset.v;render();});
+}
+btns("rulebtns",rules.filter(r=>r.key!=="spy").map(r=>({k:r.key,n:r.name})),"rule");
+btns("perbtns",periods,"per");
+btns("cmpbtns",[{k:"spy",n:"SPY"},{k:"qqq",n:"QQQ"}],"cmp");
+function slice(key,p){const v=byKey[key].v.slice(p.a,p.b+1);const b=v[0];return v.map(x=>x/b);}
+function stats(v,yrs){const cagr=Math.pow(v[v.length-1],1/yrs)-1;let pk=-1,mdd=0;v.forEach(x=>{if(x>pk)pk=x;mdd=Math.min(mdd,x/pk-1);});return{cagr,mdd,fin:v[v.length-1]};}
+function axisX(svg,L,pw,T,ph,p){
+  const a=+dates[p.a].slice(0,4),b=+dates[p.b].slice(0,4),step=(b-a)>16?4:2;
+  for(let y=Math.ceil((a+1)/step)*step;y<=b;y+=step){const i=dates.findIndex(d=>d.startsWith(y+"-01"));if(i<=p.a)continue;
+    const x=L+(i-p.a)/(p.b-p.a)*pw;svg.appendChild(el("line",{x1:x,x2:x,y1:T+ph,y2:T+ph+5,"class":"ax"}));
+    svg.appendChild(el("text",{x:x,y:T+ph+18,"class":"tick","text-anchor":"middle"},String(y)));}
+}
+const short=k=>k==="spy"?"SPY":k==="qqq"?"QQQ":"portfolio";
+function drawGrowth(v,c,p){
+  const svg=$("growth");clear(svg);const W=640,Hh=300,L=46,R=70,T=12,B=30,pw=W-L-R,ph=Hh-T-B;
+  const all=v.concat(c),lo=Math.min(...all),hi=Math.max(...all);
+  const l0=Math.floor(Math.log2(Math.min(lo,1))),l1=Math.ceil(Math.log2(hi)),st=(l1-l0)>8?2:1;
+  const X=i=>L+i/(v.length-1)*pw,Y=x=>T+ph-(Math.log2(x)-l0)/(l1-l0)*ph;
+  for(let k=l0;k<=l1;k+=st){const yv=Math.pow(2,k);svg.appendChild(el("line",{x1:L,x2:L+pw,y1:Y(yv),y2:Y(yv),"class":"gl"}));
+    svg.appendChild(el("text",{x:L-8,y:Y(yv)+4,"class":"tick","text-anchor":"end"},(yv<1?yv.toFixed(2):yv)+"×"));}
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:T+ph,y2:T+ph,"class":"ax"}));
+  svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:T+ph,"class":"ax"}));
+  axisX(svg,L,pw,T,ph,p);
+  svg.appendChild(el("text",{x:L+4,y:T+10,"class":"axlab"},"growth of 1, log scale"));
+  const path=a=>a.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x).toFixed(1)).join(" ");
+  svg.appendChild(el("path",{d:path(c),"class":"curve-soft"}));
+  svg.appendChild(el("path",{d:path(v),"class":"curve"}));
+  const n=v.length-1,cy=Y(c[n]),vy=Y(v[n]),close=Math.abs(cy-vy)<14;
+  svg.appendChild(el("text",{x:X(n)+8,y:close?(cy>vy?cy+10:cy-4):cy+4,"class":"tick"},S.cmp.toUpperCase()+" "+c[n].toFixed(1)+"×"));
+  svg.appendChild(el("circle",{cx:X(n),cy:vy,r:5,"class":"marker-dot"}));
+  svg.appendChild(el("text",{x:X(n)+8,y:close?(vy>=cy?vy+10:vy-4):vy+4,"class":"annot"},v[n].toFixed(1)+"×"));
+}
+function drawDD(v,c,p){
+  const svg=$("dd");clear(svg);const W=640,Hh=170,L=46,R=70,T=10,B=26,pw=W-L-R,ph=Hh-T-B;
+  const dd=a=>{let pk=-1;return a.map(x=>{pk=Math.max(pk,x);return x/pk-1;});};
+  const dv=dd(v),dc=dd(c),lo=Math.min(-0.2,Math.floor(Math.min(...dv,...dc)*10)/10);
+  const X=i=>L+i/(v.length-1)*pw,Y=x=>T+(x/lo)*ph;
+  for(let g=0;g>=lo-1e-9;g-=0.2){svg.appendChild(el("line",{x1:L,x2:L+pw,y1:Y(g),y2:Y(g),"class":"gl"}));
+    svg.appendChild(el("text",{x:L-8,y:Y(g)+4,"class":"tick","text-anchor":"end"},pct(g,0)));}
+  svg.appendChild(el("line",{x1:L,x2:L+pw,y1:T,y2:T,"class":"ax"}));
+  axisX(svg,L,pw,T,ph,p);
+  svg.appendChild(el("path",{d:"M"+X(0)+" "+Y(0)+" "+dv.map((x,i)=>"L"+X(i).toFixed(1)+" "+Y(x).toFixed(1)).join(" ")+" L"+X(dv.length-1)+" "+Y(0)+"Z","class":"area"}));
+  svg.appendChild(el("path",{d:dc.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x).toFixed(1)).join(" "),"class":"curve-soft"}));
+  svg.appendChild(el("path",{d:dv.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x).toFixed(1)).join(" "),"class":"curve","style":"stroke-width:1.6"}));
+  let mi=0;dv.forEach((x,i)=>{if(x<dv[mi])mi=i;});
+  const d=dates[p.a+mi],lab=pct(dv[mi],0)+" in "+MON[+d.slice(5,7)-1]+" "+d.slice(0,4),right=X(mi)>L+pw-120;
+  svg.appendChild(el("text",{x:right?X(mi)-8:X(mi)+8,y:Math.min(Y(dv[mi])+14,T+ph-2),"class":"ink-label","text-anchor":right?"end":"start"},lab));
+  svg.appendChild(el("text",{x:L+pw+8,y:T+10,"class":"axlab"},"drawdown"));
+}
+function render(){
+  for(const [id,key] of [["rulebtns","rule"],["perbtns","per"],["cmpbtns","cmp"]])
+    $(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S[key]));
+  const p=periods.find(x=>x.k===S.per),v=slice(S.rule,p),c=slice(S.cmp,p),m=yrsOf(p);
+  const a=stats(v,m),b=stats(c,m),R0=byKey[S.rule],C0=byKey[S.cmp];
+  $("ro").textContent=pct(a.cagr);
+  $("rol").textContent="a year, compounded, "+p.n+". "+S.cmp.toUpperCase()+": "+pct(b.cagr)+".";
+  $("derived").innerHTML=[["Volatility, portfolio and "+S.cmp.toUpperCase(),pct(R0.vol[p.k])+" and "+pct(C0.vol[p.k])],
+    ["Worst month end drawdown, portfolio and "+S.cmp.toUpperCase(),pct(a.mdd,0)+" and "+pct(b.mdd,0)],
+    ["Sharpe ratio, portfolio and "+S.cmp.toUpperCase(),num(R0.sharpe[p.k])+" and "+num(C0.sharpe[p.k])],
+    ["Growth of 1, portfolio and "+S.cmp.toUpperCase(),a.fin.toFixed(1)+"× and "+b.fin.toFixed(1)+"×"]].map(r=>row(r[0],r[1])).join("");
+  $("desc").textContent=R0.desc;
+  drawGrowth(v,c,p);drawDD(v,c,p);
+}
+render();
+{const rp2=H["Risk parity at 2x"],q=H["QQQ"],sp=H["SPY"],rp1=H["Risk parity QQQ, TLT, gold"],tr=H["QQQ plus 50% trend sleeve"],vt=H["QQQ with a 20% volatility cap"];
+ $("f2").textContent=pct(rp2[1]);
+ $("f2l").textContent="a year for risk parity at 2x from 1993 to "+lastY+", at "+pct(rp2[2],0)+" volatility (SPY "+pct(sp[2],0)+"), against "+pct(q[1])+" for QQQ. Worst fall "+pct(rp2[4],0)+", against "+pct(q[4],0)+".";
+ $("expnote").textContent="Without leverage, risk parity earned "+pct(rp1[1])+" a year against SPY's "+pct(sp[1])+", at half the volatility and a worst fall of "+pct(rp1[4],0)+" instead of "+pct(sp[4],0)+". At 2x it matched QQQ's return ("+pct(rp2[1])+" against "+pct(q[1])+") with SPY's volatility, and it gained during 2000 to 2002 and 2008 because bonds and gold rose while stocks fell. Stacking a trend sleeve on QQQ raised the return to "+pct(tr[1])+" but kept QQQ's crash risk ("+pct(tr[4],0)+"): it is more return at the same risk, not the same return at less risk. The volatility cap is the only candidate without leverage that came close to QQQ: "+pct(vt[1])+" a year with a worst fall of "+pct(vt[4],0)+".";}
+
+/* ---------- plate 4: where it breaks ---------- */
+const CL={"2000-02 tech crash":"2000 to 2002 tech crash","2008 crisis":"2008 crisis","2020 covid":"2020 covid crash","2022 rates shock":"2022 rate shock","2025 tariff drop":"2025 tariff drop","2022":"Calendar 2022"};
+table("crashtab",["Portfolio"].concat(D.crash.cols.map(c=>CL[c]||c)),D.crash.rows.map(r=>[r[0]].concat(r.slice(1).map(x=>pct(x,0)))),
+  {caption:"Return from the S&P 500's peak to its low in each episode (2022: Treasuries fell with stocks)",hl:r=>r[0]==="Risk parity at 2x"});
+(function(){
+  const rows=D.unseen,spy=rows.find(r=>r[0]==="SPY"),bad=rows.find(r=>r[0].startsWith("RP SPY/bonds/gold 2x"));
+  const svg=$("unseenchart");const W=640,L=250,R=120,T=10,rowH=30,Hh=T+rows.length*rowH+40,pw=W-L-R;svg.setAttribute("viewBox",`0 0 ${W} ${Hh}`);
+  const xmax=Math.ceil(Math.max(...rows.map(r=>r[1]))*50)/50+0.02,X=v=>L+v/xmax*pw;
+  for(let g=0;g<=xmax+1e-9;g+=0.04){svg.appendChild(el("line",{x1:X(g),x2:X(g),y1:T,y2:T+rows.length*rowH,"class":"gl"}));
+    svg.appendChild(el("text",{x:X(g),y:T+rows.length*rowH+16,"class":"tick","text-anchor":"middle"},pct(g,0)));}
+  svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:T+rows.length*rowH,"class":"ax"}));
+  svg.appendChild(el("line",{x1:X(spy[1]),x2:X(spy[1]),y1:T,y2:T+rows.length*rowH,"class":"thresh"}));
+  const lab=s=>s.replace("RP SPY/bonds/gold","Risk parity").replace("(loan)","").replace("SPY + 50% bonds/gold (2x ETF)","SPY plus 50% bonds and gold").replace("SPY + 50% trend L/S (SPY, bonds, gold, commodities)","SPY plus 50% trend sleeve").replace("60/40 SPY/bonds","60/40 SPY and bonds").trim();
+  rows.forEach((r,i)=>{const y=T+i*rowH;
+    svg.appendChild(el("text",{x:L-8,y:y+19,"class":"tick","text-anchor":"end"},lab(r[0])));
+    svg.appendChild(el("rect",{x:L,y:y+8,width:Math.max(0,X(r[1])-L),height:14,"class":"bar"}));
+    svg.appendChild(el("text",{x:X(r[1])+8,y:y+19,"class":r===bad?"annot":"tick"},pct(r[1])+", worst "+pct(r[4],0)));});
+  svg.appendChild(el("text",{x:L+pw+R-4,y:T+rows.length*rowH+34,"class":"axlab","text-anchor":"end"},"yearly return, April 1980 to December 1992 (dashed: SPY)"));
+  table("unseentab",["Portfolio","A year","Volatility","Sharpe","Worst drawdown"],rows.map(r=>[lab(r[0]),pct(r[1]),pct(r[2]),num(r[3]),pct(r[4],0)]),{caption:"April 1980 to December 1992, loans at the T bill rate plus 1.5%"});
+  $("f3").textContent=pct(bad[1]);
+  $("f3l").textContent="a year for the same rules at 2x in 1980 to 1992, against "+pct(spy[1])+" for SPY. More leverage meant less return in that era.";
+  const rp2=D.crash.rows.find(r=>r[0]==="Risk parity at 2x"),q=D.crash.rows.find(r=>r[0]==="QQQ"),ti=D.crash.cols.indexOf("2022")+1;
+  const trn=rows.find(r=>r[0].startsWith("SPY + 50% trend"));
+  $("breaknote").textContent="In 2022 stocks and bonds fell together for the first time in decades, so the levered bond leg made things worse: risk parity at 2x lost "+pct(Math.abs(rp2[ti]))+" that year, more than QQQ's "+pct(Math.abs(q[ti]))+". In 1980 to 1992 the same construction lost to SPY at every leverage level. Gold fell about 60% from its 1980 peak and Treasury bills paid 8% a year on average, peaking above 17%, so the loan cost more than the extra assets earned. Leverage only adds return when the mix earns more than the borrowing rate. That held from 1993 to 2021 as rates fell. It did not hold before, and it is not guaranteed with bills near 4%. The one idea that added return in all three eras was stacking a trend following sleeve: "+pct(trn[1])+" against SPY's "+pct(spy[1])+" in 1980 to 1992.";
+})();
+
+/* ---------- plate 5: stress ---------- */
+table("headtab",["Portfolio","1993 to "+lastY+", a year","Volatility","Sharpe","Worst drawdown","1993 to 2009","2010 to "+lastY,"Longest under water"],
+  D.headline.map(r=>[r[0],pct(r[1]),pct(r[2]),num(r[3]),pct(r[4],0),pct(r[5]),pct(r[6]),num(r[7],1)+" years"]),
+  {caption:"Rebalanced on the first trading day of each month unless stated",hl:r=>r[0]==="Risk parity at 2x"});
+table("senstab",["Portfolio","Base case","Loan at cash + 0.5%","Loan at cash + 3.0%","2x ETFs financed at cash + 2.0%","Trading cost 0.25%","Over 16 rebalance days"],
+  D.sens.map(r=>{const h=H[r[0]];return [r[0],pct(r[2]),pct(r[1]),pct(r[3]),pct(r[4]),pct(r[5]),pct(h[8])+" to "+pct(h[9])];}),{caption:"Yearly return, 1993 to "+lastY+", by assumption"});
+table("rolltab",["Portfolio","Worst 5 years, a year","Median 5 years","Beat SPY over 5 years","Beat QQQ over 5 years","Worst 10 years, a year","Beat SPY over 10 years","Beat QQQ over 10 years"],
+  D.roll.map(r=>[r[0],pct(r[1]),pct(r[2]),pct(r[3],0),pct(r[4],0),pct(r[5]),pct(r[6],0),pct(r[7],0)]),{caption:"Every rolling window, monthly steps, 1993 to "+lastY});
+table("savtab",["Portfolio","From Jan 2000: value","IRR","From Jan 2010: value","IRR"],
+  D.sav.map(r=>[r[0],money(r[1]),pct(r[2]),money(r[3]),pct(r[4])]),{caption:"$500 a month, whole pot rebalanced monthly; "+money(D.sav_inv[0])+" and "+money(D.sav_inv[1])+" deposited; IRR is the yearly return on the money deposited"});
+table("yeartab",["Year"].concat(D.years.cols),D.years.rows.map(r=>[String(r[0])+(String(r[0])===lastY?" (to "+asofTxt.replace(" "+lastY,"")+")":"")].concat(r.slice(1).map(x=>pct(x)))));
+{const yr=D.years,ci=yr.cols.indexOf("Risk parity at 2x")+1,qi=yr.cols.indexOf("QQQ")+1;
+ const lag=yr.rows.filter(r=>r[ci]<0&&r[qi]>0.15).map(r=>r[0]+" ("+pct(r[ci],0)+" while QQQ made "+pct(r[qi],0)+")");
+ const s=D.sens.find(r=>r[0]==="Risk parity at 2x");
+ $("stressnote").textContent="The rebalance day barely matters for these portfolios, unlike the rotation rules in part one. Financing does: risk parity at 2x drops from "+pct(s[1])+" with a cheap loan to "+pct(s[3])+" at cash plus 3%. Expect years of lagging the market: risk parity at 2x lost money in "+lag.join(", ")+". Those are the years people abandon a strategy.";
+ $("lim5").textContent="Risk parity at 2x lost money while QQQ rose more than 15% in "+lag.map(x=>x.slice(0,4)).join(", ")+", and fell "+pct(Math.abs(H["Risk parity at 2x"][4]),0)+" from peak to low after 2021. A margin loan adds a second risk: the broker can sell at the bottom.";}
+
+/* ---------- plate 6: NL ---------- */
+table("eurtab",["Portfolio","In USD, a year","In EUR, a year","Worst drawdown, USD","Worst drawdown, EUR"],
+  D.eur.map(r=>[r[0],pct(r[1]),pct(r[2]),pct(r[3],0),pct(r[4],0)]),{caption:"January 2000 to "+asofTxt+", unhedged"});
+{const n=D.now,w=n.rp,kv=o=>Object.entries(o).map(([k,v])=>(k==="GLD"?"gold":k)+" "+pct(v,0)).join(", ");
+ const tl=Object.entries(n.trend).filter(([k,v])=>Math.abs(v)>0.005).map(([k,v])=>(v>0?"long ":"short ")+(k==="GLD"?"gold":k==="DBC"?"commodities":k)+" "+pct(Math.abs(v),0)).join(", ");
+ $("nowctx").style.maxWidth="860px";$("nowctx").innerHTML=[["Risk parity weights, "+dt(n.official)+" close",kv(w)],["At 2x, per 100 of your money",kv(Object.fromEntries(Object.entries(w).map(([k,v])=>[k,2*v])))+", 100 borrowed"],
+   ["Trend sleeve, "+dt(n.official),tl],["QQQ volatility over 63 days, and the share the 20% cap would hold",pct(n.qqq_vol,0)+" and "+pct(n.qqq_share,0)]].map(r=>row(r[0],r[1])).join("");
+ const e=D.eur.find(r=>r[0]==="Risk parity at 2x");
+ const gap=D.eur.reduce((s,r)=>s+(r[1]-r[2]),0)/D.eur.length;
+ $("nlnote").textContent="In euros the yearly returns were about "+num(gap*100,1)+" points lower, because the dollar ended this period almost where it started against the euro. Risk parity fell less in euros ("+pct(e[4],0)+" against "+pct(e[3],0)+"), because the dollar rose in 2022 as US bonds fell. Equal risk is not equal money: risk parity holds mostly long Treasuries because they are the calmest of the three. At 2x it is largely a leveraged bet that long bond yields do not rise much further. These positions are mechanical outputs, not recommendations.";}
+{const d=D.drag.find(r=>r[0]==="GLD");
+ $("lim1").textContent="From 1993 to 2020 long Treasury yields fell from about 7% to near 1%, which gave levered bonds a tailwind that cannot repeat from today's levels. Gold multiplied about tenfold, compounding at "+pct(d[2])+" a year. Risk parity owes much of its record to both.";}
+}
+</script>
+</body>
+</html>

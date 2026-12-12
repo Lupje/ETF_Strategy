@@ -1,0 +1,8 @@
+Lump sum versus spreading over 12 months, value after 5 years, EUR
+     index                start when  start months lump sum ahead median gap lump better by up to lump worse by up to lump lost money spread lost money
+  World IT                 any month           277            66%        +6%                 +35%                -42%             23%               22%
+  World IT 10% to 30% below the high            27            81%       +11%                 +35%                -39%             26%               26%
+Nasdaq 100                 any month           432            72%        +7%                 +56%                -46%             15%               15%
+Nasdaq 100 10% to 30% below the high            83            80%       +10%                 +56%                -46%             10%               14%
+   S&P 500                 any month           432            72%        +5%                 +30%                -28%             19%               20%
+   S&P 500 10% to 30% below the high            95            69%        +6%                 +30%                -28%             20%               17%

@@ -1,0 +1,17 @@
+Theme funds versus World IT and Nasdaq 100, EUR, from each theme fund's launch
+Data through 2026-12-11
+                                                       from  years theme per year World IT Nasdaq 100 theme worst fall World IT worst fall 3y windows theme ahead of World IT EUR 10k theme EUR 10k World IT
+fund                                                                                                                                                                                                        
+Robotics: ROBO Global (US, 2013)                 2013-10-28   13.1          10.1%    20.8%      19.8%           -35.8%              -31.8%                               2.4%        35,168          119,867
+Robotics: L&G ROBO (UCITS)                       2014-11-03   12.1           9.6%    19.8%      18.5%           -35.8%              -31.8%                               0.9%        30,208           89,388
+Robotics: iShares Automation & Robotics (UCITS)  2016-09-19   10.2          13.7%    20.7%      19.1%           -35.7%              -31.8%                               0.0%        37,138           68,245
+Robotics & AI: Global X BOTZ (US)                2016-09-19   10.2           7.8%    20.7%      19.1%           -47.1%              -31.8%                               0.0%        21,516           68,245
+Robotics: ARK Autonomous Tech (US)               2014-10-06   12.2          16.3%    20.0%      18.8%           -54.4%              -31.8%                              45.0%        63,185           92,343
+Innovation: ARK Innovation (US)                  2014-11-05   12.1          13.1%    19.8%      18.6%           -78.2%              -31.8%                              44.5%        44,530           89,292
+AI: WisdomTree AI (UCITS)                        2018-12-10    8.0          20.0%    22.2%      20.3%           -39.8%              -31.8%                              18.0%        42,983           49,664
+AI: Xtrackers AI & Big Data (UCITS)              2019-02-11    7.8          20.4%    21.5%      19.9%           -33.1%              -31.8%                              52.5%        42,838           46,008
+AI: L&G AI (UCITS)                               2019-07-08    7.4          18.4%    20.3%      19.0%           -42.6%              -31.8%                              20.4%        35,101           39,365
+Quantum: Defiance QTUM (US, 2018)                2018-09-10    8.3          23.6%    19.6%      18.1%           -36.5%              -31.8%                              78.1%        57,500           43,945
+Quantum: VanEck Quantum (UCITS, 2025)            2025-06-02    1.5          16.4%    22.4%      19.9%           -36.5%              -23.1%                                           12,609           13,607
+
+Theme funds behind World IT over their own life: 10 of 11

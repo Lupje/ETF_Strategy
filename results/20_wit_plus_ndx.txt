@@ -1,0 +1,22 @@
+World IT, Nasdaq 100 or both, EUR, dividends included, reset each January
+
+1. Real UCITS funds (2010-10-01 to 2026-12-11)
+                            per year    vol worst fall worst 12m months under water worst 5y (per year)    2022 EUR 10k became
+portfolio                                                                                                                     
+World IT only                  19.2%  20.6%     -31.8%    -28.3%                 19               13.0%  -28.3%        171,797
+Nasdaq 100 only                19.8%  19.4%     -31.3%    -30.1%                 24               11.4%  -30.1%        185,735
+70 World IT / 30 Nasdaq 100    19.4%  20.0%     -30.7%    -28.9%                 21               12.5%  -28.9%        176,355
+50 / 50                        19.5%  19.7%     -30.0%    -29.2%                 21               12.2%  -29.2%        179,222
+30 World IT / 70 Nasdaq 100    19.6%  19.5%     -30.4%    -29.6%                 24               11.9%  -29.6%        181,943
+
+2. Long test with US listed stand ins (IXN, QQQ) (2002-01-02 to 2026-12-11)
+                            per year    vol worst fall worst 12m months under water worst 5y (per year)    2022 EUR 10k became
+portfolio                                                                                                                     
+World IT only                  10.6%  25.7%     -62.6%    -50.2%                148               -8.6%  -25.8%        124,674
+Nasdaq 100 only                11.7%  25.0%     -56.5%    -49.4%                120               -5.6%  -28.6%        158,641
+70 World IT / 30 Nasdaq 100    11.0%  25.0%     -60.5%    -50.0%                136               -7.6%  -26.6%        134,807
+50 / 50                        11.2%  24.7%     -59.1%    -49.8%                126               -7.0%  -27.2%        141,616
+30 World IT / 70 Nasdaq 100    11.4%  24.7%     -57.7%    -49.6%                121               -6.3%  -27.8%        148,439
+
+Monthly correlation of the two UCITS funds: 0.97
+Yearly gap World IT minus Nasdaq 100 (points): median 4.3 apart, World IT ahead in 7 of 16 years, largest gaps +8.3 (2019) and -8.0 (2013)

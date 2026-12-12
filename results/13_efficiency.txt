@@ -1,0 +1,180 @@
+1. Volatility drag, 1993-01 to 2026-12 (daily data, total return, USD)
+       average yearly return   vol  CAGR  drag (avg minus CAGR)  vol^2/2  maxDD
+asset                                                                          
+SPY                     11.7  18.5  10.5                    1.2      1.7  -55.2
+QQQ                     16.7  26.6  14.1                    2.6      3.5  -83.0
+IWM                     10.7  22.2   8.6                    2.1      2.5  -59.0
+EFA                      8.4  19.2   6.8                    1.6      1.8  -61.0
+TLT                      5.6  12.9   4.9                    0.7      0.8  -48.4
+IEF                      4.6   6.5   4.5                    0.1      0.2  -23.9
+GLD                      8.2  16.8   7.0                    1.2      1.4  -45.6
+DBC                      5.8  19.3   4.0                    1.8      1.9  -76.4
+VNQ                     11.4  23.8   8.9                    2.5      2.8  -73.1
+SPYx2                   19.2  37.1  13.1                    6.1      6.9  -88.8
+SPYx3                   27.7  55.7  12.8                   14.9     15.5  -98.3
+QQQx2                   29.2  53.2  16.2                   13.0     14.1  -98.9
+QQQx3                   42.7  79.8  11.3                   31.4     31.8 -100.0
+
+Correlation of monthly returns
+  1993-2009: SPY/TLT -0.05  SPY/IEF -0.08  SPY/GLD -0.01  QQQ/GLD -0.04  TLT/GLD +0.11  SPY/DBC +0.17
+  2010-2026: SPY/TLT -0.09  SPY/IEF -0.05  SPY/GLD +0.10  QQQ/GLD +0.11  TLT/GLD +0.25  SPY/DBC +0.43
+  2022 only: SPY/TLT +0.51  SPY/IEF +0.61  SPY/GLD +0.20  QQQ/GLD +0.20  TLT/GLD +0.58  SPY/DBC +0.32
+
+2. Rebalancing bonus: CAGR of a monthly rebalanced mix vs the weighted CAGR of its parts, 1993-2026
+                                    CAGR rebalanced  weighted CAGR of parts  bonus  CAGR never rebalanced    vol  maxDD  sharpe
+mix                                                                                                                            
+50 QQQ / 50 GLD                               0.116                   0.105  0.010                  0.121  0.157 -0.528   0.622
+50 QQQ / 50 TLT                               0.105                   0.095  0.010                  0.119  0.136 -0.466   0.622
+60 SPY / 40 IEF                               0.084                   0.081  0.003                  0.091  0.107 -0.322   0.584
+33 QQQ / 33 TLT / 33 GLD                      0.097                   0.087  0.011                  0.109  0.110 -0.314   0.680
+25 SPY / 25 TLT / 25 GLD / 25 CASH            0.068                   0.062  0.006                  0.075  0.068 -0.175   0.642
+
+Benchmarks
+               CAGR_IS  vol_IS  sharpe_IS  maxDD_IS  CAGR_OOS  vol_OOS  sharpe_OOS  maxDD_OOS  CAGR_FULL  vol_FULL  sharpe_FULL  maxDD_FULL
+SPY              0.076   0.198      0.292    -0.552     0.134    0.171       0.739     -0.337      0.105     0.185        0.500      -0.552
+QQQ              0.104   0.312      0.360    -0.830     0.178    0.209       0.823     -0.351      0.141     0.266        0.536      -0.830
+60/40 SPY/IEF    0.075   0.115      0.384    -0.322     0.093    0.098       0.817     -0.212      0.084     0.107        0.584      -0.322
+
+3. Family A: static mixes
+  891 distinct mixes
+  done in 13s
+  Family A: 891 variants. Rank correlation IS to OOS: Sharpe +0.32, CAGR +0.72, maxDD +0.40
+   IS: Sharpe above SPY 96%, above QQQ 81%; CAGR above SPY 70%; smaller maxDD than SPY 93%
+   OOS: Sharpe above SPY 27%, above QQQ 11%; CAGR above SPY 4%; smaller maxDD than SPY 77%
+   top 10 by IS Sharpe, and what they did OOS:
+                                   CAGR_IS  vol_IS  sharpe_IS  maxDD_IS  CAGR_OOS  vol_OOS  sharpe_OOS  maxDD_OOS
+name                                                                                                             
+10 QQQ / 70 IEF / 10 GLD / 10 DBC    0.076   0.058      0.686    -0.108     0.048    0.058       0.602     -0.161
+10 QQQ / 80 IEF / 10 DBC             0.074   0.058      0.661    -0.086     0.043    0.054       0.544     -0.166
+10 QQQ / 80 IEF / 10 GLD             0.074   0.058      0.660    -0.075     0.047    0.060       0.564     -0.200
+10 QQQ / 60 IEF / 20 GLD / 10 DBC    0.077   0.063      0.655    -0.136     0.053    0.065       0.612     -0.164
+10 QQQ / 70 IEF / 20 GLD             0.076   0.061      0.655    -0.092     0.052    0.066       0.596     -0.198
+20 QQQ / 60 IEF / 10 GLD / 10 DBC    0.083   0.074      0.646    -0.149     0.064    0.063       0.791     -0.172
+20 QQQ / 50 TLT / 20 GLD / 10 DBC    0.090   0.086      0.642    -0.168     0.071    0.094       0.627     -0.259
+20 QQQ / 70 IEF / 10 GLD             0.082   0.072      0.641    -0.128     0.063    0.063       0.787     -0.205
+20 QQQ / 60 TLT / 10 GLD / 10 DBC    0.090   0.086      0.639    -0.158     0.066    0.097       0.564     -0.286
+20 QQQ / 60 IEF / 20 GLD             0.083   0.074      0.636    -0.142     0.068    0.069       0.791     -0.197
+   by IS Sharpe decile (0 = worst), medians:
+           sharpe_IS  sharpe_OOS  CAGR_OOS  maxDD_OOS
+sharpe_IS                                            
+0              0.307       0.305     0.046     -0.455
+1              0.350       0.439     0.063     -0.351
+2              0.377       0.544     0.078     -0.306
+3              0.401       0.581     0.079     -0.278
+4              0.423       0.642     0.086     -0.253
+5              0.446       0.661     0.082     -0.235
+6              0.470       0.691     0.083     -0.236
+7              0.500       0.659     0.073     -0.218
+8              0.537       0.633     0.064     -0.209
+9              0.594       0.607     0.060     -0.217
+
+4. Family B: risk parity
+  Family B: 42 variants. Rank correlation IS to OOS: Sharpe -0.39, CAGR +0.20, maxDD +0.68
+   IS: Sharpe above SPY 100%, above QQQ 100%; CAGR above SPY 57%; smaller maxDD than SPY 100%
+   OOS: Sharpe above SPY 24%, above QQQ 7%; CAGR above SPY 0%; smaller maxDD than SPY 100%
+   top 10 by IS Sharpe, and what they did OOS:
+                                  CAGR_IS  vol_IS  sharpe_IS  maxDD_IS  CAGR_OOS  vol_OOS  sharpe_OOS  maxDD_OOS
+name                                                                                                            
+RP iv63 Broad 7 + trend             0.090   0.051      1.024    -0.082     0.036    0.055       0.434     -0.084
+RP iv252 Broad 7 + trend            0.085   0.051      0.952    -0.081     0.035    0.054       0.420     -0.087
+RP erc252 Broad 7 + trend           0.074   0.043      0.864    -0.062     0.032    0.046       0.404     -0.084
+RP iv63 QQQ TLT GLD DBC + trend     0.092   0.068      0.818    -0.085     0.054    0.071       0.592     -0.138
+RP iv63 SPY TLT GLD DBC + trend     0.089   0.065      0.807    -0.085     0.045    0.067       0.486     -0.118
+RP iv252 QQQ TLT GLD DBC + trend    0.090   0.068      0.787    -0.097     0.057    0.072       0.616     -0.118
+RP iv252 SPY TLT GLD DBC + trend    0.087   0.065      0.780    -0.093     0.047    0.068       0.509     -0.098
+RP iv63 Broad 7                     0.085   0.063      0.773    -0.182     0.056    0.075       0.584     -0.197
+RP iv63 QQQ IEF GLD + trend         0.077   0.054      0.750    -0.081     0.051    0.054       0.686     -0.096
+RP iv63 QQQ TLT GLD + trend         0.089   0.071      0.747    -0.100     0.069    0.078       0.716     -0.127
+   by IS Sharpe decile (0 = worst), medians:
+           sharpe_IS  sharpe_OOS  CAGR_OOS  maxDD_OOS
+sharpe_IS                                            
+0              0.477       0.717     0.063     -0.197
+1              0.540       0.603     0.048     -0.121
+2              0.557       0.696     0.065     -0.209
+3              0.610       0.732     0.075     -0.213
+4              0.652       0.797     0.067     -0.185
+5              0.681       0.618     0.053     -0.119
+6              0.694       0.643     0.062     -0.167
+7              0.737       0.660     0.063     -0.120
+8              0.777       0.600     0.053     -0.108
+9              0.864       0.434     0.036     -0.087
+  done in 21s
+
+5. Family C: volatility targeting
+  Family C: 240 variants. Rank correlation IS to OOS: Sharpe +0.27, CAGR +0.58, maxDD +0.40
+   IS: Sharpe above SPY 95%, above QQQ 78%; CAGR above SPY 78%; smaller maxDD than SPY 90%
+   OOS: Sharpe above SPY 50%, above QQQ 12%; CAGR above SPY 22%; smaller maxDD than SPY 78%
+   top 10 by IS Sharpe, and what they did OOS:
+                                            CAGR_IS  vol_IS  sharpe_IS  maxDD_IS  CAGR_OOS  vol_OOS  sharpe_OOS  maxDD_OOS
+name                                                                                                                      
+VT RP iv63 QQQ TLT GLD | 25% 63d cap 1.0 W    0.091   0.081      0.691    -0.134     0.094    0.098       0.833     -0.251
+VT RP iv63 QQQ TLT GLD | 20% 63d cap 1.0 W    0.091   0.081      0.691    -0.134     0.094    0.098       0.833     -0.251
+VT RP iv63 QQQ TLT GLD | 15% 63d cap 1.0 W    0.091   0.080      0.687    -0.134     0.092    0.095       0.832     -0.243
+VT RP iv63 QQQ TLT GLD | 15% 63d cap 1.0 M    0.091   0.080      0.685    -0.134     0.092    0.097       0.820     -0.251
+VT RP iv63 QQQ TLT GLD | 20% 63d cap 1.0 M    0.091   0.081      0.685    -0.134     0.094    0.098       0.832     -0.251
+VT RP iv63 QQQ TLT GLD | 25% 63d cap 1.0 M    0.091   0.081      0.685    -0.134     0.094    0.098       0.833     -0.251
+VT RP iv63 QQQ TLT GLD | 10% 63d cap 1.0 W    0.089   0.077      0.684    -0.126     0.086    0.088       0.823     -0.215
+VT RP iv63 QQQ TLT GLD | 20% 21d cap 1.0 W    0.090   0.080      0.682    -0.134     0.091    0.093       0.836     -0.234
+VT RP iv63 QQQ TLT GLD | 25% 21d cap 1.0 W    0.090   0.080      0.682    -0.134     0.094    0.097       0.828     -0.251
+VT RP iv63 QQQ TLT GLD | 20% 21d cap 1.0 M    0.090   0.080      0.682    -0.134     0.093    0.097       0.820     -0.251
+   by IS Sharpe decile (0 = worst), medians:
+           sharpe_IS  sharpe_OOS  CAGR_OOS  maxDD_OOS
+sharpe_IS                                            
+0              0.293       0.694     0.120     -0.282
+1              0.342       0.720     0.122     -0.321
+2              0.369       0.708     0.111     -0.284
+3              0.394       0.753     0.089     -0.213
+4              0.432       0.649     0.092     -0.292
+5              0.467       0.682     0.099     -0.276
+6              0.506       0.750     0.100     -0.271
+7              0.539       0.619     0.067     -0.205
+8              0.584       0.760     0.120     -0.330
+9              0.680       0.822     0.094     -0.251
+   median OOS effect of vol targeting per base (vs the base itself):
+    SPY                        base OOS Sharpe 0.74 maxDD -33.7% CAGR 13.4% | VT median Sharpe 0.67, share with higher Sharpe 10%, share with smaller maxDD 73%
+    QQQ                        base OOS Sharpe 0.82 maxDD -35.1% CAGR 17.8% | VT median Sharpe 0.80, share with higher Sharpe 29%, share with smaller maxDD 94%
+    60/40 SPY/IEF              base OOS Sharpe 0.82 maxDD -21.2% CAGR 9.3% | VT median Sharpe 0.75, share with higher Sharpe 2%, share with smaller maxDD 33%
+    RP iv63 SPY TLT GLD DBC    base OOS Sharpe 0.62 maxDD -20.5% CAGR 6.7% | VT median Sharpe 0.55, share with higher Sharpe 4%, share with smaller maxDD 33%
+    RP iv63 QQQ TLT GLD        base OOS Sharpe 0.83 maxDD -25.1% CAGR 9.4% | VT median Sharpe 0.79, share with higher Sharpe 6%, share with smaller maxDD 38%
+   by parameter (median OOS Sharpe minus base OOS Sharpe):
+    target: 0.1: IS -0.00 OOS -0.06, 0.15: IS -0.01 OOS -0.06, 0.2: IS -0.01 OOS -0.06, 0.25: IS -0.01 OOS -0.06
+    days: 21: IS -0.01 OOS -0.03, 63: IS -0.00 OOS -0.07
+    cap: 1.0: IS +0.00 OOS -0.01, 1.5: IS -0.03 OOS -0.07, 2.0: IS -0.05 OOS -0.09
+    freq: M: IS -0.01 OOS -0.06, W: IS -0.01 OOS -0.06
+  done in 38s
+
+6. Family D: lever the IS winners to the IS volatility of SPY and of QQQ (cash + 1.5% financing)
+                                                               L  CAGR_IS  vol_IS  sharpe_IS  maxDD_IS  worst12_IS  CAGR_OOS  vol_OOS  sharpe_OOS  maxDD_OOS  worst12_OOS
+name                                                                                                                                                                     
+A: 10 QQQ / 70 IEF / 10 GLD / 10 DBC x3.00 (= SPY IS vol)  3.000    0.113   0.175      0.501    -0.321      -0.217     0.074    0.174       0.418     -0.465       -0.396
+A: 10 QQQ / 70 IEF / 10 GLD / 10 DBC x3.00 (= QQQ IS vol)  3.000    0.113   0.175      0.501    -0.321      -0.217     0.074    0.174       0.418     -0.465       -0.396
+A: 10 QQQ / 80 IEF / 10 DBC x3.00 (= SPY IS vol)           3.000    0.109   0.176      0.479    -0.287      -0.225     0.059    0.164       0.349     -0.510       -0.417
+A: 10 QQQ / 80 IEF / 10 DBC x3.00 (= QQQ IS vol)           3.000    0.109   0.176      0.479    -0.287      -0.225     0.059    0.164       0.349     -0.510       -0.417
+A: 10 QQQ / 80 IEF / 10 GLD x3.00 (= SPY IS vol)           3.000    0.109   0.175      0.481    -0.260      -0.216     0.069    0.182       0.382     -0.570       -0.466
+A: 10 QQQ / 80 IEF / 10 GLD x3.00 (= QQQ IS vol)           3.000    0.109   0.175      0.481    -0.260      -0.216     0.069    0.182       0.382     -0.570       -0.466
+A: 10 QQQ / 60 IEF / 20 GLD / 10 DBC x3.00 (= SPY IS vol)  3.000    0.115   0.190      0.483    -0.391      -0.221     0.087    0.197       0.451     -0.450       -0.379
+A: 10 QQQ / 60 IEF / 20 GLD / 10 DBC x3.00 (= QQQ IS vol)  3.000    0.115   0.190      0.483    -0.391      -0.221     0.087    0.197       0.451     -0.450       -0.379
+A: 10 QQQ / 70 IEF / 20 GLD x3.00 (= SPY IS vol)           3.000    0.112   0.182      0.482    -0.293      -0.208     0.083    0.198       0.431     -0.552       -0.449
+A: 10 QQQ / 70 IEF / 20 GLD x3.00 (= QQQ IS vol)           3.000    0.112   0.182      0.482    -0.293      -0.208     0.083    0.198       0.431     -0.552       -0.449
+B: RP iv63 Broad 7 + trend x3.00 (= SPY IS vol)            3.000    0.161   0.153      0.821    -0.242      -0.148     0.043    0.165       0.257     -0.355       -0.236
+B: RP iv63 Broad 7 + trend x3.00 (= QQQ IS vol)            3.000    0.161   0.153      0.821    -0.242      -0.148     0.043    0.165       0.257     -0.355       -0.236
+B: RP iv252 Broad 7 + trend x3.00 (= SPY IS vol)           3.000    0.146   0.152      0.745    -0.240      -0.163     0.040    0.162       0.241     -0.369       -0.243
+B: RP iv252 Broad 7 + trend x3.00 (= QQQ IS vol)           3.000    0.146   0.152      0.745    -0.240      -0.163     0.040    0.162       0.241     -0.369       -0.243
+B: RP erc252 Broad 7 + trend x3.00 (= SPY IS vol)          3.000    0.118   0.130      0.657    -0.187      -0.156     0.037    0.139       0.233     -0.356       -0.238
+B: RP erc252 Broad 7 + trend x3.00 (= QQQ IS vol)          3.000    0.118   0.130      0.657    -0.187      -0.156     0.037    0.139       0.233     -0.356       -0.238
+B: RP iv63 QQQ TLT GLD DBC + trend x2.93 (= SPY IS vol)    2.925    0.159   0.198      0.668    -0.263      -0.162     0.093    0.208       0.465     -0.393       -0.204
+B: RP iv63 QQQ TLT GLD DBC + trend x3.00 (= QQQ IS vol)    3.000    0.161   0.203      0.666    -0.269      -0.167     0.094    0.213       0.463     -0.402       -0.209
+B: RP iv63 SPY TLT GLD DBC + trend x3.00 (= SPY IS vol)    3.000    0.152   0.193      0.649    -0.254      -0.170     0.065    0.201       0.348     -0.378       -0.228
+B: RP iv63 SPY TLT GLD DBC + trend x3.00 (= QQQ IS vol)    3.000    0.152   0.193      0.649    -0.254      -0.170     0.065    0.201       0.348     -0.378       -0.228
+   reference: SPY OOS CAGR 13.4% maxDD -33.7%, QQQ OOS CAGR 17.8% maxDD -35.1%, 60/40 SPY/IEF OOS CAGR 9.3% maxDD -21.2%
+
+   Known leveraged mixes built from (synthetic) leveraged ETFs, rebalanced monthly:
+                                                        CAGR_IS  vol_IS  sharpe_IS  maxDD_IS  worst12_IS  CAGR_OOS  vol_OOS  sharpe_OOS  maxDD_OOS  worst12_OOS
+name                                                                                                                                                           
+HFEA 55 SPYx3 / 45 TLTx3                                  0.092   0.318      0.326    -0.712      -0.608     0.183    0.291       0.678     -0.700       -0.628
+40 SPYx3 / 60 IEFx3                                       0.090   0.232      0.337    -0.547      -0.477     0.145    0.201       0.708     -0.524       -0.470
+Efficient core: 90 SPY / 60 IEF (1.5x 60/40, borrowed)    0.083   0.175      0.345    -0.465      -0.378     0.123    0.148       0.762     -0.312       -0.256
+50 QQQx2 / 50 IEF                                         0.105   0.300      0.366    -0.810      -0.636     0.170    0.199       0.821     -0.426       -0.399
+50 QQQx2 / 25 IEF / 25 GLD                                0.108   0.303      0.373    -0.821      -0.649     0.184    0.210       0.847     -0.416       -0.373
+33 QQQx3 / 67 IEF                                         0.106   0.295      0.371    -0.798      -0.610     0.170    0.195       0.831     -0.451       -0.423
+60 SPYx2 / 20 IEF / 20 GLD                                0.076   0.229      0.283    -0.614      -0.518     0.158    0.203       0.758     -0.373       -0.266

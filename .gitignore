@@ -1,0 +1,8 @@
+# Raw market data from EODHD is licensed to the account holder: keep it out of git.
+data/
+# Never commit keys.
+.env
+*.key
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

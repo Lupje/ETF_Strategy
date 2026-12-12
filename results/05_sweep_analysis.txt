@@ -1,0 +1,103 @@
+Benchmarks:
+                         CAGR                maxDD               sharpe                 ulcer                   upi              
+period                    IS    OOS   full     IS    OOS   full     IS    OOS   full      IS    OOS    full     IS    OOS   full
+score top filter safe                                                                                                           
+QQQ   0   -      -    -0.024  0.185  0.080 -0.830 -0.351 -0.830  0.018  0.834  0.352  61.570  9.106  43.819 -0.039  2.034  0.183
+SPY   0   -      -     0.017  0.138  0.079 -0.552 -0.337 -0.552  0.088  0.757  0.395  22.123  6.290  16.018  0.076  2.201  0.493
+
+Variants: 2860
+full: beat SPY CAGR 46.8% | beat SPY Sharpe 52.8% | beat QQQ CAGR 43.7% | beat QQQ Sharpe 66.3% | shallower DD than SPY 90.0% | median CAGR 7.8% Sharpe 0.40
+IS  : beat SPY CAGR 92.0% | beat SPY Sharpe 93.9% | beat QQQ CAGR 99.6% | beat QQQ Sharpe 97.4% | shallower DD than SPY 90.8% | median CAGR 7.2% Sharpe 0.35
+OOS : beat SPY CAGR  0.5% | beat SPY Sharpe  0.1% | beat QQQ CAGR  0.0% | beat QQQ Sharpe  0.0% | shallower DD than SPY 66.9% | median CAGR 8.0% Sharpe 0.46
+
+Does in sample rank predict out of sample? (Spearman rank correlation across all variants)
+  CAGR    rho = -0.34
+  sharpe  rho = -0.13
+  maxDD   rho = +0.42
+  upi     rho = -0.19
+
+Top 10 by in sample Sharpe, and what happened next:
+                                         IS CAGR  IS Sharpe  IS maxDD  OOS CAGR  OOS Sharpe  OOS maxDD  OOS rank pct
+universe score top filter safe                                                                                      
+ADM2     136   1   zero   IEF              0.183      1.102    -0.309     0.096       0.611     -0.236         0.913
+         1     1   zero   TLT              0.204      1.091    -0.265     0.042       0.235     -0.460         0.076
+         136   1   cash   IEF              0.178      1.083    -0.309     0.086       0.560     -0.236         0.803
+         1     1   cash   TLT              0.201      1.077    -0.265     0.042       0.235     -0.460         0.076
+                   zero   IEF              0.175      1.041    -0.258     0.044       0.269     -0.389         0.108
+         136   1   zero   best IEF/cash    0.170      1.031    -0.309     0.090       0.583     -0.247         0.852
+         1     1   cash   IEF              0.173      1.031    -0.258     0.044       0.269     -0.389         0.108
+         136   1   zero   TLT              0.190      1.023    -0.309     0.102       0.603     -0.324         0.898
+                   cash   best IEF/cash    0.165      1.009    -0.309     0.081       0.531     -0.247         0.726
+                          TLT              0.186      1.009    -0.309     0.088       0.522     -0.324         0.701
+
+Median OOS Sharpe by in sample Sharpe decile (1 = worst IS, 10 = best IS):
+             sharpe   CAGR  maxDD
+period          OOS    OOS    OOS
+(sharpe, IS)                     
+1             0.468  0.088 -0.317
+2             0.532  0.097 -0.312
+3             0.493  0.086 -0.309
+4             0.466  0.082 -0.322
+5             0.437  0.078 -0.322
+6             0.423  0.076 -0.324
+7             0.450  0.076 -0.311
+8             0.423  0.072 -0.302
+9             0.453  0.074 -0.296
+10            0.472  0.076 -0.298
+
+Which design choices matter? Median full period stats per choice:
+
+-- universe
+             CAGR sharpe  maxDD sharpe       
+period       full   full   full     IS    OOS
+universe                                     
+ADM2        0.095  0.558 -0.377  0.669  0.500
+B6 growth   0.089  0.461 -0.399  0.433  0.493
+B8 classic  0.081  0.436 -0.365  0.473  0.393
+Equity5     0.079  0.400 -0.408  0.353  0.457
+G12         0.070  0.373 -0.373  0.399  0.381
+Global10    0.080  0.427 -0.374  0.447  0.397
+Sectors9    0.062  0.322 -0.433  0.148  0.498
+US4         0.074  0.389 -0.390  0.228  0.543
+
+-- score
+         CAGR sharpe  maxDD sharpe       
+period   full   full   full     IS    OOS
+score                                    
+1       0.057  0.296 -0.425  0.330  0.257
+12      0.078  0.397 -0.368  0.326  0.484
+12-1    0.084  0.432 -0.433  0.264  0.571
+136     0.080  0.428 -0.371  0.399  0.468
+13612u  0.092  0.465 -0.335  0.442  0.499
+13612w  0.082  0.439 -0.372  0.472  0.428
+3       0.081  0.427 -0.464  0.375  0.509
+6       0.079  0.415 -0.375  0.375  0.407
+9       0.065  0.339 -0.431  0.227  0.483
+sma10   0.079  0.414 -0.383  0.397  0.420
+
+-- top
+         CAGR sharpe  maxDD sharpe       
+period   full   full   full     IS    OOS
+top                                      
+1       0.068  0.323 -0.479  0.292  0.384
+2       0.079  0.414 -0.376  0.376  0.478
+3       0.081  0.460 -0.335  0.406  0.517
+
+-- filter
+         CAGR sharpe  maxDD sharpe       
+period   full   full   full     IS    OOS
+filter                                   
+cash    0.078  0.407 -0.379  0.362  0.457
+none    0.081  0.395 -0.496  0.296  0.536
+zero    0.077  0.402 -0.392  0.354  0.459
+
+-- safe
+                        CAGR sharpe  maxDD sharpe       
+period                  full   full   full     IS    OOS
+safe                                                    
+IEF                    0.082  0.432 -0.365  0.409  0.465
+TLT                    0.081  0.429 -0.385  0.435  0.442
+best IEF/GLD/cash      0.073  0.380 -0.402  0.314  0.468
+best IEF/cash          0.080  0.428 -0.365  0.378  0.464
+best TLT/IEF/GLD/cash  0.073  0.377 -0.411  0.310  0.464
+cash                   0.076  0.393 -0.417  0.319  0.477
