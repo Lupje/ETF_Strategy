@@ -1,12 +1,13 @@
-"""All world core plus a tech tilt: what does covering every country cost?
+"""All world core plus a tech tilt (Nasdaq 100 or World IT): what does covering every country cost?
 
 A cap weighted all world fund holds every country's companies at market
 weight, so a new giant in India (or anywhere) enters automatically. The
 Nasdaq 100 and MSCI World IT both leave out India and other emerging markets.
 Real UCITS funds in EUR from Jun 2013: Vanguard FTSE All-World (VWRL.AS) and
-Invesco EQQQ Nasdaq 100 (EQQQ.XETRA). Long test from Apr 2008 with US listed
-stand ins converted to EUR: ACWI (MSCI All Country World) and QQQ. India fund
-(INDA) shown for reference. Reset to target each January, 10 bps per unit traded.
+either Invesco EQQQ Nasdaq 100 (EQQQ.XETRA) or Amundi MSCI World IT
+(LYPG.XETRA). Long test from Apr 2008 with US listed stand ins converted to
+EUR: ACWI (MSCI All Country World), QQQ, and IXN for World IT (IXN already
+holds a few percent Asia). India fund (INDA) shown for reference. Reset to target each January, 10 bps per unit traded.
 """
 import sys
 from pathlib import Path
@@ -55,13 +56,13 @@ def run(P, w, start, cost=10.0):
     return pd.Series(eq, index=P.index)
 
 
-def block(P, start, title, extra=()):
+def block(P, start, title, extra=(), tilt="Nasdaq 100"):
     s0 = P.loc[start:].index[0]
     say(f"\n{title} ({s0.date()} to {P.index[-1].date()})")
     rows = []
-    mixes = [("All world only", {"AW": 1}), ("70 all world / 30 Nasdaq 100", {"AW": .7, "NDX": .3}),
-             ("50 / 50", {"AW": .5, "NDX": .5}), ("30 all world / 70 Nasdaq 100", {"AW": .3, "NDX": .7}),
-             ("Nasdaq 100 only", {"NDX": 1})] + list(extra)
+    mixes = [("All world only", {"AW": 1}), (f"70 all world / 30 {tilt}", {"AW": .7, "NDX": .3}),
+             ("50 / 50", {"AW": .5, "NDX": .5}), (f"30 all world / 70 {tilt}", {"AW": .3, "NDX": .7}),
+             (f"{tilt} only", {"NDX": 1})] + list(extra)
     for name, w in mixes:
         eq = run(P, w, s0)
         st = metrics.stats(eq)
@@ -91,6 +92,21 @@ C = block(L.dropna(), "2012-02-10", "3. From the India fund's launch, with India
 y = L.dropna().resample("YE").last().pct_change().dropna()
 y.index = y.index.year
 say("\nYears India beat the Nasdaq 100 (EUR): " + ", ".join(str(i) for i in y.index[y["IN"] > y["NDX"]]))
+say("\n\n==== Same test with World IT as the tilt ====")
+RW = pd.concat([eur("VWRL.AS"), eur("LYPG.XETRA")], axis=1, keys=["AW", "NDX"]).ffill().dropna()
+AW_ = block(RW, "2013-06-10", "4. Real UCITS funds, all world plus World IT", tilt="World IT")
+LW = pd.concat([eur("ACWI.US"), eur("IXN.US")], axis=1, keys=["AW", "NDX"]).ffill().dropna()
+BW = block(LW, "2008-04-01", "5. Long test with US listed stand ins (ACWI, IXN)", tilt="World IT")
+say("\nRolling 5 year windows, 50/50 with World IT minus 50/50 with Nasdaq 100 (real UCITS funds):")
+e1 = run(R, {"AW": .5, "NDX": .5}, "2013-06-10")
+e2 = run(RW, {"AW": .5, "NDX": .5}, "2013-06-10")
+m = pd.concat([e2, e1], axis=1).dropna().resample("ME").last()
+d = ((m.iloc[:, 0] / m.iloc[:, 0].shift(60)) ** .2 - (m.iloc[:, 1] / m.iloc[:, 1].shift(60)) ** .2).dropna()
+say(f"   World IT version ahead in {(d > 0).mean():.0%} of {len(d)} windows, gap from {d.min():+.1%} to {d.max():+.1%} a year")
+mm = pd.concat([RW["NDX"], R["NDX"], R["AW"]], axis=1, keys=["WIT", "NDX", "AW"]).dropna().resample("ME").last().pct_change().dropna()
+say(f"   Monthly correlation with all world: World IT {mm.corr().loc['WIT', 'AW']:.2f}, Nasdaq 100 {mm.corr().loc['NDX', 'AW']:.2f}")
+AW_.to_csv(OUT / "21_real_worldit.csv")
+BW.to_csv(OUT / "21_long_worldit.csv")
 for k, v in {"real": A, "long": B, "india": C}.items():
     v.to_csv(OUT / f"21_{k}.csv")
 (OUT / "21_world_core.txt").write_text("\n".join(lines) + "\n")
