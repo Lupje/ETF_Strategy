@@ -1,0 +1,83 @@
+Funds holding the dominant companies, EUR, dividends included
+Data through 2026-12-11
+
+0. Data checks (daily returns on each fund's own listing)
+   Nasdaq 100 (EQQQ UCITS)              from 2003-06-26  zero days 1.0%  max +15.7%  min  -9.7%
+   Nasdaq 100 (QQQ, US)                 from 1999-03-10  zero days 0.0%  max +19.5%  min -11.7%
+   S&P 500 top 50 (XLG, US)             from 2005-05-10  zero days 0.0%  max +13.1%  min -11.9%
+   US mega caps (MGC, US)               from 2007-12-24  zero days 0.0%  max +13.0%  min -11.8%
+   US mega cap growth (MGK, US)         from 2007-12-21  zero days 0.0%  max +13.4%  min -12.5%
+   World IT (Amundi UCITS)              from 2010-09-29  zero days 0.4%  max +11.2%  min  -7.5%
+   World quality factor (IS3Q UCITS)    from 2014-10-07  zero days 0.8%  max  +7.8%  min  -8.1%
+   US quality factor (QUAL, US)         from 2013-07-18  zero days 0.0%  max  +9.8%  min  -9.9%
+   US wide moat (MOAT, US)              from 2012-04-25  zero days 0.0%  max  +9.0%  min  -9.7%
+   US sust. wide moat (GMVM UCITS)      from 2015-11-09  zero days 1.1%  max  +6.9%  min  -7.7%
+   Magnificent 7 (MAGS, US)             from 2023-04-11  zero days 0.0%  max +14.7%  min  -8.3%
+   ref: S&P 500 (SPY)                   from 1993-01-29  zero days 0.0%  max +13.5%  min -11.8%
+   ref: MSCI World (IWDA UCITS)         from 2009-10-13  zero days 0.7%  max  +8.4%  min  -8.9%
+
+1. All funds from the World quality UCITS launch (2014-10-08 to 2026-12-11)
+                                  per year    vol worst fall worst 12m months under water    2022 EUR 10k became
+fund                                                                                                            
+Nasdaq 100 (EQQQ UCITS)              19.0%  20.3%     -31.3%    -30.1%                 24  -30.1%         83,541
+Nasdaq 100 (QQQ, US)                 19.1%  22.7%     -30.9%    -28.6%                 21  -28.6%         83,703
+S&P 500 top 50 (XLG, US)             15.3%  19.4%     -29.8%    -19.9%                 19  -19.9%         56,686
+US mega caps (MGC, US)               15.0%  18.8%     -32.4%    -15.3%                 19  -15.3%         54,662
+US mega cap growth (MGK, US)         17.0%  22.0%     -31.7%    -29.7%                 23  -29.7%         67,789
+World IT (Amundi UCITS)              20.3%  21.9%     -31.8%    -28.3%                 19  -28.3%         94,712
+World quality factor (IS3Q UCITS)    12.1%  15.5%     -32.3%    -14.8%                 24  -14.8%         40,379
+US quality factor (QUAL, US)         14.1%  18.5%     -33.4%    -15.9%                 19  -15.9%         49,727
+US wide moat (MOAT, US)              14.1%  18.9%     -32.6%     -8.6%                 13   -8.6%         49,825
+ref: S&P 500 (SPY)                   14.4%  18.5%     -33.1%    -13.4%                 11  -13.4%         51,404
+ref: MSCI World (IWDA UCITS)         12.1%  15.7%     -33.6%    -13.5%                 20  -13.5%         40,235
+
+2. Long test through the 2008 crisis (2008-01-02 to 2026-12-11)
+                             per year    vol worst fall worst 12m months under water    2022 EUR 10k became
+fund                                                                                                       
+Nasdaq 100 (EQQQ UCITS)         16.8%  20.8%     -42.5%    -41.6%                 26  -30.1%        190,359
+S&P 500 top 50 (XLG, US)        12.8%  21.0%     -40.7%    -29.4%                 36  -19.9%         97,329
+US mega caps (MGC, US)          12.9%  20.9%     -42.6%    -31.6%                 35  -15.3%         99,866
+US mega cap growth (MGK, US)    14.9%  22.6%     -37.9%    -32.1%                 27  -29.7%        138,389
+ref: S&P 500 (SPY)              12.5%  21.1%     -43.9%    -32.9%                 35  -13.4%         93,450
+
+3. Wide moat from its launch (2012-05-01 to 2026-12-11)
+                        per year    vol worst fall worst 12m months under water    2022 EUR 10k became
+fund                                                                                                  
+Nasdaq 100 (EQQQ UCITS)    19.2%  19.4%     -31.3%    -30.1%                 24  -30.1%        129,779
+World IT (Amundi UCITS)    19.3%  20.8%     -31.8%    -28.3%                 19  -28.3%        131,890
+US wide moat (MOAT, US)    15.2%  18.3%     -32.6%     -8.6%                 13   -8.6%         78,621
+ref: S&P 500 (SPY)         15.2%  17.8%     -33.1%    -13.4%                 11  -13.4%         79,022
+
+4. Eras: does holding the biggest companies always win? Yearly return in EUR
+             S&P 500 top 50 (XLG, US) Nasdaq 100 (QQQ, US) ref: S&P 500 (SPY)
+period                                                                       
+2005 to 2015                     8.3%                13.8%               9.1%
+2016 to 2026                    15.0%                18.4%              14.0%
+
+5. Recent window, Magnificent 7 fund from its launch (2023-04-12 to 2026-12-11)
+                                  per year    vol worst fall worst 12m months under water 2022 EUR 10k became
+fund                                                                                                         
+Magnificent 7 (MAGS, US)             31.2%  26.4%     -35.7%      3.9%                  9              27,056
+Nasdaq 100 (EQQQ UCITS)              22.6%  19.0%     -26.7%      3.5%                  7              21,116
+World IT (Amundi UCITS)              24.3%  23.2%     -29.6%      2.3%                  8              22,203
+World quality factor (IS3Q UCITS)    15.6%  12.5%     -20.6%     -2.2%                 11              17,010
+ref: S&P 500 (SPY)                   18.1%  16.0%     -23.9%      1.7%                  8              18,394
+
+6. UCITS funds versus the closest US fund (GMVM adds a sustainability screen; IS3Q is world, QUAL is US only)
+   Nasdaq 100 (EQQQ UCITS)              15.2%   Nasdaq 100 (QQQ, US)           15.1%   from 2003-07-01
+   US sust. wide moat (GMVM UCITS)      11.6%   US wide moat (MOAT, US)        14.1%   from 2015-11-10
+   World quality factor (IS3Q UCITS)    12.1%   US quality factor (QUAL, US)   14.1%   from 2014-10-08
+
+7. Monthly correlation with the Nasdaq 100, Oct 2014 onward
+Nasdaq 100 (EQQQ UCITS)              1.00
+Nasdaq 100 (QQQ, US)                 0.98
+S&P 500 top 50 (XLG, US)             0.92
+US mega caps (MGC, US)               0.89
+US mega cap growth (MGK, US)         0.95
+World IT (Amundi UCITS)              0.97
+World quality factor (IS3Q UCITS)    0.86
+US quality factor (QUAL, US)         0.84
+US wide moat (MOAT, US)              0.69
+US sust. wide moat (GMVM UCITS)      0.68
+ref: S&P 500 (SPY)                   0.87
+ref: MSCI World (IWDA UCITS)         0.88

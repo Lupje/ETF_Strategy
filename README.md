@@ -73,6 +73,7 @@ In the Claude cloud environment the key is stored as a network secret for `eodhd
 | `research/14_stacking.py` | Return stacking on SPY and QQQ, levered risk parity, leveraged ETF versions |
 | `research/15_efficiency_shortlist.py` | Shortlist stress tests: timing luck, financing costs, rolling windows, calendar years, 1980 to 1992, EUR, savings plans, current weights |
 | `research/16_build_efficiency_report.py` | Builds `report/efficiency.html` from `report/efficiency_template.html` |
+| `research/18_quality_funds.py` | Funds that hold the dominant companies in EUR: Nasdaq 100, top 50, mega caps, World IT, quality factor, wide moat, Magnificent 7 |
 | `research/17_global_tech.py` | World IT plus emerging markets tech in EUR: real fund period, long test, regimes, rolling windows, calendar years, weights, UCITS cross check |
 
 Rerun everything: run the scripts in `research/` in order (`12_build_report.py` and `16_build_efficiency_report.py` build the reports). Outputs land in `results/`.
