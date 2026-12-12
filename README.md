@@ -73,6 +73,7 @@ In the Claude cloud environment the key is stored as a network secret for `eodhd
 | `research/14_stacking.py` | Return stacking on SPY and QQQ, levered risk parity, leveraged ETF versions |
 | `research/15_efficiency_shortlist.py` | Shortlist stress tests: timing luck, financing costs, rolling windows, calendar years, 1980 to 1992, EUR, savings plans, current weights |
 | `research/16_build_efficiency_report.py` | Builds `report/efficiency.html` from `report/efficiency_template.html` |
+| `research/23_lump_vs_spread.py` | Lump sum versus spreading over 12 months, also when starting 10% to 30% below the high (EUR) |
 | `research/22_drawdowns.py` | How often and how deep World IT, Nasdaq 100 and S&P 500 fall (EUR), returns after buying in a fall, monthly buying through the 2000 crash |
 | `research/21_world_core.py` | All world core plus a Nasdaq 100 or World IT tilt in EUR, with India for reference |
 | `research/20_wit_plus_ndx.py` | World IT, Nasdaq 100, or mixes of both, EUR: real UCITS funds from 2010 and a long test from 2002 |
